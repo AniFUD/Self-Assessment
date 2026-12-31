@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10356:290298",
+  "slug": "step1-withheld-taxes",
+  "title": "Step 1: Withheld Taxes Tab",
+  "disposition": "in_scope",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10356-290298/figma.png",
+  "contextPath": "nodes/10356-290298/context.tsx",
+  "contextSha256": "4117b2ac3142c2d61a22d37e8ab6507a08a5265f86cab47cb1ce2c5fa6998c30",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

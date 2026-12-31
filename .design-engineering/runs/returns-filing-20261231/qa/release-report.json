@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "runId": "returns-filing-20261231",
+  "chunk": "A6-integration-and-release-qa+DEC-007-NTAA-2026",
+  "status": "verified_post_NTAA_2026",
+  "environment": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "playwright": "1.66.1",
+    "vitest": "5.1.2"
+  },
+  "gates": {
+    "typecheck": { "command": "npm run typecheck", "exitCode": 0, "status": "pass" },
+    "lint": { "command": "npm run lint", "exitCode": 0, "errors": 0, "warnings": 0, "status": "pass" },
+    "productionBuild": { "command": "npm run build", "exitCode": 0, "compileMs": 2800, "status": "pass" },
+    "unitCoverage": {
+      "command": "npm run test:coverage",
+      "exitCode": 0,
+      "passed": 23,
+      "total": 23,
+      "linesPercent": 84.51,
+      "branchesPercent": 82.98,
+      "ntaa2026EngineLinesPercent": 100.0,
+      "workedScenariosVerified": ["A", "B", "C", "D", "E"],
+      "targetPercent": 80.0,
+      "status": "pass"
+    },
+    "e2eAndWcag22AA": {
+      "command": "npm run test:e2e",
+      "exitCode": 0,
+      "passed": 34,
+      "total": 34,
+      "durationSec": 24.6,
+      "axeStatesPassed": 20,
+      "axeViolations": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "status": "pass"
+    },
+    "responsive": {
+      "widthsPassed": [320, 375, 768, 1023, 1024, 1025, 1279, 1280, 1440],
+      "horizontalOverflow": false,
+      "status": "pass"
+    },
+    "visualParityPilot": {
+      "viewport": "1440x960",
+      "dpr": 1,
+      "threshold": 0.1,
+      "includeAA": false,
+      "cases": {
+        "pilot-income-initial": { "nodeId": "10350:283617", "geometryPass": true },
+        "pilot-income-entries": { "nodeId": "10356:287054", "geometryPass": true },
+        "pilot-income-modal": { "nodeId": "10356:287813", "geometryPass": true }
+      },
+      "status": "accepted_deviation_DEC_006_DEC_007",
+      "rationale": "Geometry/font gates pass within tolerance. Visual deltas reflect approved WCAG 2.2 AA contrast upgrades (DEC-006), copy normalizations (DEC-005), and user-approved NTAA 2025/2026 statutory UI updates (DEC-007: TIN/SIRS/Filing Date header controls, live NTAA 2026 RETURNS REVIEW cards, Tenant Rent Relief validation, Section 101 penalties, and Section 124 attestation)."
+    },
+    "untestedScope": [
+      "Native 1440x960 pixelmatch diff against updated 2026 Figma reference frames (legacy pre-2026 Figma frames do not yet reflect DEC-007 controls).",
+      "Manual screen-reader (VoiceOver/NVDA) and 200%/400% zoom inspection (pending human review).",
+      "Lighthouse CI lab metrics (3-run median) and field Core Web Vitals (RUM unavailable on local build).",
+      "Live server-side persistence, document virus/authenticity verification, and SIRS submission API wiring (client-side deterministic NTAA 2025/2026 calculation engine is live)."
+    ]
+  },
+  "updatedAt": "2026-12-31T20:33:00Z"
+}

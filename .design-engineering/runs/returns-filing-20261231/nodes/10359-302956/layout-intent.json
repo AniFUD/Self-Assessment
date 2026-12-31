@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:302956",
+  "slug": "overlay-confirm-submit",
+  "desktopLayout": "Compact 49px TopBar + 180px PageHeader + 3-column wizard body (280px Filing Queue stepper | 760px form workspace | 400px Returns Review summary) + centered modal Overlay (rgba(0,0,0,0.4) backdrop)",
+  "responsiveRules": {
+    "desktop_1440": "Match exact reference widths and flex/grid structure",
+    "tablet_768_1024": "Collapse 256px sidebar to drawer; stack 400px Returns Review panel below or into collapsible summary drawer on <1024px",
+    "mobile_320_375": "Single-column stack: top bar + horizontal/dropdown step selector + full-width form + sticky/collapsible Returns Review bar; no horizontal overflow"
+  },
+  "absolutePositioningExceptions": [
+    "modal backdrop overlay"
+  ],
+  "confidence": "high_desktop_proposed_mobile"
+}

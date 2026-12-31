@@ -1,0 +1,3 @@
+{"id": "TOK-EX-001", "value": "text-[10px]", "occurrences": 20, "scope": "small micro-badges/currency sub-labels", "reason": "Not in IBM Plex Sans xs-xl Figma text styles; verify WCAG readability & 4.5:1 contrast.", "status": "needs_review"}
+{"id": "TOK-EX-002", "value": "IBM Plex Sans Thin (100)", "occurrences": 7, "scope": "decorative/numeric sub-labels", "reason": "Weight 100 can fail legibility/contrast on non-Retina displays; recommend verifying or substituting Regular (400).", "status": "needs_review"}
+{"id": "TOK-EX-003", "value": "#088d450d / #088d454d", "occurrences": 16, "scope": "active chip/notice brand alpha tint & border", "reason": "Derived alpha variants of Primary/Brand/700 (#088d45 at 5% and 30% opacity).", "status": "proposed_semantic_alias"}

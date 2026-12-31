@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "sourceNode": "jBNPZYJE5jGmNmkLvLOju6:10359:304205",
+  "coverageStatus": "partial_variable_defs_only_pending_A2",
+  "observedCount": 39,
+  "tokens": [
+    {
+      "sourceName": "var(--color-text-secondary)",
+      "rawValue": "#3b424d",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--color-text-muted)",
+      "rawValue": "#4d5663",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--color-border)",
+      "rawValue": "#e6e9ec",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--color-error-strong)",
+      "rawValue": "#dc2626",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--color-surface)",
+      "rawValue": "#ffffff",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--loading-gap)",
+      "rawValue": "24",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "var(--loading-radius)",
+      "rawValue": "24",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/50",
+      "rawValue": "#eefff4",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/100",
+      "rawValue": "#d8ffe9",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/600",
+      "rawValue": "#05a84e",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/700",
+      "rawValue": "#088d45",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/800",
+      "rawValue": "#0d6e3a",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Primary/Brand/900",
+      "rawValue": "#0d5a31",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-white/50",
+      "rawValue": "#ffffff",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-white/100",
+      "rawValue": "#efefef",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/50",
+      "rawValue": "#f6f6f6",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/100",
+      "rawValue": "#e7e7e7",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/200",
+      "rawValue": "#d1d1d1",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/300",
+      "rawValue": "#b0b0b0",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/400",
+      "rawValue": "#888888",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/500",
+      "rawValue": "#6d6d6d",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/600",
+      "rawValue": "#5d5d5d",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/700",
+      "rawValue": "#4f4f4f",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/900",
+      "rawValue": "#3d3d3d",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Grey-black/950",
+      "rawValue": "#000000",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Red (Error)/500",
+      "rawValue": "#ff2323",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Emerald (Success)/50",
+      "rawValue": "#eefff5",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Web Orange/50",
+      "rawValue": "#fffcea",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Accents/Web Orange/500",
+      "rawValue": "#ffa500",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "effects/shadow",
+      "rawValue": "#9aa4b240",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "Spacing/4",
+      "rawValue": "4",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/xs/reg",
+      "rawValue": "Font(family: IBM Plex Sans, style: Regular, size: 12, weight: 400, lineHeight: 18, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/xs/md",
+      "rawValue": "Font(family: IBM Plex Sans, style: Medium, size: 12, weight: 500, lineHeight: 18, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/sm/reg",
+      "rawValue": "Font(family: IBM Plex Sans, style: Regular, size: 14, weight: 400, lineHeight: 20, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/sm/md",
+      "rawValue": "Font(family: IBM Plex Sans, style: Medium, size: 14, weight: 500, lineHeight: 20, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/md/reg",
+      "rawValue": "Font(family: IBM Plex Sans, style: Regular, size: 16, weight: 400, lineHeight: 24, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/md/md",
+      "rawValue": "Font(family: IBM Plex Sans, style: Medium, size: 16, weight: 500, lineHeight: 24, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/lg/md",
+      "rawValue": "Font(family: IBM Plex Sans, style: Medium, size: 18, weight: 500, lineHeight: 28, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    },
+    {
+      "sourceName": "IBM Plex Sans/Text/xl/md",
+      "rawValue": "Font(family: IBM Plex Sans, style: Medium, size: 20, weight: 500, lineHeight: 30, letterSpacing: 0)",
+      "status": "discovered_unmapped_no_existing_theme",
+      "existingRepoToken": null
+    }
+  ],
+  "updatedAt": "2026-12-31T15:10:00Z"
+}

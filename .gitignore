@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js
+/.next/
+/out/
+
+# Production / testing
+/build
+/coverage
+/playwright-report/
+/test-results/
+
+# Environment & local secrets
+.env*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# DEAS heavy raw images & temporary artifacts (retain lightweight JSON/MD metadata)
+.design-engineering/runs/**/nodes/**/figma.png
+.design-engineering/runs/**/nodes/**/context.tsx
+.design-engineering/runs/**/qa/**/*.png

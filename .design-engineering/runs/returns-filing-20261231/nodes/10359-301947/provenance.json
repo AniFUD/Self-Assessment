@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:301947",
+  "slug": "overlay-processing",
+  "title": "Overlay: Processing Request Spinner",
+  "disposition": "in_scope_state",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10359-301947/figma.png",
+  "contextPath": "nodes/10359-301947/context.tsx",
+  "contextSha256": "87fa0aee64d2ed71a63d600a635981e5dee9a5c07de4b6cb485e1eeba9ff71a7",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

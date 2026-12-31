@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "runId": "returns-filing-20261231",
+  "tasks": [
+    {
+      "id": "A0-repo-audit",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/repo-profile.json",
+        ".design-engineering/runs/returns-filing-20261231/component-index.json",
+        ".design-engineering/runs/returns-filing-20261231/baseline-checks.json"
+      ],
+      "requiredApprovals": [
+        "H1"
+      ]
+    },
+    {
+      "id": "A1-inventory",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/inventory.jsonl",
+        ".design-engineering/runs/returns-filing-20261231/coverage.json",
+        ".design-engineering/runs/returns-filing-20261231/duplicates.json"
+      ],
+      "requiredApprovals": [
+        "H1"
+      ]
+    },
+    {
+      "id": "A2-node-context-and-tokens",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/token-map.json",
+        ".design-engineering/runs/returns-filing-20261231/token-exceptions.jsonl",
+        ".design-engineering/runs/returns-filing-20261231/token-proposal.md"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "A3-component-route-interaction-plan",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/component-registry.json",
+        ".design-engineering/runs/returns-filing-20261231/routes.json",
+        ".design-engineering/runs/returns-filing-20261231/route-plan.md",
+        ".design-engineering/runs/returns-filing-20261231/state-matrix.json",
+        ".design-engineering/runs/returns-filing-20261231/interaction-contracts.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "A4-foundations-and-pilot",
+      "status": "verified",
+      "dependsOn": [
+        "A0-repo-audit",
+        "A1-inventory",
+        "A2-node-context-and-tokens",
+        "A3-component-route-interaction-plan"
+      ],
+      "ownedPaths": [
+        "package.json",
+        "tsconfig.json",
+        "next.config.ts",
+        "postcss.config.mjs",
+        "eslint.config.mjs",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        "src/styles/tokens.css",
+        "src/app",
+        "src/components",
+        "src/features/returns",
+        "public/assets",
+        "tests"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/assets.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json",
+        ".design-engineering/runs/returns-filing-20261231/tasks/A4-foundations-and-pilot/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-1-returns-list",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/layout/portal-sidebar.tsx",
+        "src/features/returns/fixtures/returns-list-fixture.ts",
+        "src/features/returns/components/returns-list-workspace.tsx",
+        "src/app/returns/page.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-2-step1-tabs",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/features/returns/fixtures/returns-filing-fixture.ts",
+        "src/features/returns/components/income-statement-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-3-accommodation-and-overlays",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/ui/loading-overlay.tsx",
+        "src/features/returns/components/submission-modals.tsx",
+        "src/features/returns/components/accommodation-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-4-staff-assets-reliefs",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/ui/file-upload-field.tsx",
+        "src/features/returns/components/support-staff-step.tsx",
+        "src/features/returns/components/assets-step.tsx",
+        "src/features/returns/components/reliefs-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A6-integration-and-release-qa",
+      "status": "verified",
+      "dependsOn": [
+        "A5-chunk-1-returns-list",
+        "A5-chunk-2-step1-tabs",
+        "A5-chunk-3-accommodation-and-overlays",
+        "A5-chunk-4-staff-assets-reliefs"
+      ],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md"
+      ],
+      "requiredApprovals": [
+        "H4"
+      ]
+    }
+  ],
+  "nextAction": "Mode A run complete (H1\u2013H4 approved). Future Figma revisions should run deas-diff against this verified manifest.",
+  "updatedAt": "2026-12-31T19:04:00Z"
+}

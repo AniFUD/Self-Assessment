@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "sourceSection": "jBNPZYJE5jGmNmkLvLOju6:10359:304205",
+  "coverageComplete": true,
+  "existingRepoThemeFound": false,
+  "tokens": [
+    {
+      "token": "--color-brand-50",
+      "figma": "Primary/Brand/50",
+      "value": "#eefff4",
+      "role": "brand-tint-subtle",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-brand-100",
+      "figma": "Primary/Brand/100",
+      "value": "#d8ffe9",
+      "role": "brand-tint-active",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-brand-600",
+      "figma": "Primary/Brand/600",
+      "value": "#05a84e",
+      "role": "brand-accent",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-brand-700",
+      "figma": "Primary/Brand/700",
+      "value": "#088d45",
+      "role": "brand-primary",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-brand-800",
+      "figma": "Primary/Brand/800",
+      "value": "#0d6e3a",
+      "role": "brand-hover",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-brand-900",
+      "figma": "Primary/Brand/900",
+      "value": "#0d5a31",
+      "role": "brand-strong",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-surface",
+      "figma": "var(--color-surface) / Accents/Grey-white/50",
+      "value": "#ffffff",
+      "role": "surface-base",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-surface-subtle",
+      "figma": "Accents/Grey-black/50",
+      "value": "#f6f6f6",
+      "role": "surface-subtle",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-surface-muted",
+      "figma": "Accents/Grey-white/100",
+      "value": "#efefef",
+      "role": "surface-muted",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-surface-canvas",
+      "figma": "Observed literal #fafafa (56 uses)",
+      "value": "#fafafa",
+      "role": "surface-canvas",
+      "status": "proposed_from_observed"
+    },
+    {
+      "token": "--color-surface-tint",
+      "figma": "Observed literal #f3f7f5 (19 uses)",
+      "value": "#f3f7f5",
+      "role": "surface-brand-tint",
+      "status": "proposed_from_observed"
+    },
+    {
+      "token": "--color-border",
+      "figma": "var(--color-border)",
+      "value": "#e6e9ec",
+      "role": "border-default",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-border-subtle",
+      "figma": "Accents/Grey-black/100",
+      "value": "#e7e7e7",
+      "role": "border-divider",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-border-strong",
+      "figma": "Accents/Grey-black/200",
+      "value": "#d1d1d1",
+      "role": "border-input",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-300",
+      "figma": "Accents/Grey-black/300",
+      "value": "#b0b0b0",
+      "role": "icon-muted",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-400",
+      "figma": "Accents/Grey-black/400",
+      "value": "#888888",
+      "role": "text-placeholder",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-500",
+      "figma": "Accents/Grey-black/500",
+      "value": "#6d6d6d",
+      "role": "text-tertiary",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-600",
+      "figma": "Accents/Grey-black/600",
+      "value": "#5d5d5d",
+      "role": "text-secondary",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-700",
+      "figma": "Accents/Grey-black/700",
+      "value": "#4f4f4f",
+      "role": "text-body",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-text-secondary",
+      "figma": "var(--color-text-secondary)",
+      "value": "#3b424d",
+      "role": "text-heading-alt",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-text-muted",
+      "figma": "var(--color-text-muted)",
+      "value": "#4d5663",
+      "role": "text-muted",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-900",
+      "figma": "Accents/Grey-black/900",
+      "value": "#3d3d3d",
+      "role": "text-primary",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-neutral-950",
+      "figma": "Accents/Grey-black/950",
+      "value": "#000000",
+      "role": "text-strong",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-error",
+      "figma": "Accents/Red (Error)/500",
+      "value": "#ff2323",
+      "role": "status-error",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-error-strong",
+      "figma": "var(--color-error-strong)",
+      "value": "#dc2626",
+      "role": "status-error-text",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-success-subtle",
+      "figma": "Accents/Emerald (Success)/50",
+      "value": "#eefff5",
+      "role": "status-success-bg",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-warning",
+      "figma": "Accents/Web Orange/500",
+      "value": "#ffa500",
+      "role": "status-warning",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-warning-subtle",
+      "figma": "Accents/Web Orange/50",
+      "value": "#fffcea",
+      "role": "status-warning-bg",
+      "status": "proposed"
+    },
+    {
+      "token": "--color-backdrop",
+      "figma": "Observed literal #00000066 (4 overlays)",
+      "value": "rgba(0, 0, 0, 0.4)",
+      "role": "overlay-backdrop",
+      "status": "proposed_from_observed"
+    },
+    {
+      "token": "--font-sans",
+      "figma": "IBM Plex Sans",
+      "value": "'IBM Plex Sans', sans-serif",
+      "role": "font-family",
+      "status": "proposed"
+    },
+    {
+      "token": "--text-xs",
+      "figma": "IBM Plex Sans/Text/xs (12/18)",
+      "value": "12px / 18px",
+      "role": "type-xs",
+      "status": "proposed"
+    },
+    {
+      "token": "--text-sm",
+      "figma": "IBM Plex Sans/Text/sm (14/20)",
+      "value": "14px / 20px",
+      "role": "type-sm",
+      "status": "proposed"
+    },
+    {
+      "token": "--text-md",
+      "figma": "IBM Plex Sans/Text/md (16/24)",
+      "value": "16px / 24px",
+      "role": "type-md",
+      "status": "proposed"
+    },
+    {
+      "token": "--text-lg",
+      "figma": "IBM Plex Sans/Text/lg (18/28)",
+      "value": "18px / 28px",
+      "role": "type-lg",
+      "status": "proposed"
+    },
+    {
+      "token": "--text-xl",
+      "figma": "IBM Plex Sans/Text/xl (20/30)",
+      "value": "20px / 30px",
+      "role": "type-xl",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-xs",
+      "figma": "Observed rounded-[2px]",
+      "value": "2px",
+      "role": "radius-xs",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-sm",
+      "figma": "Observed rounded-[4px] (274 uses)",
+      "value": "4px",
+      "role": "radius-control",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-md",
+      "figma": "Observed rounded-[6px]",
+      "value": "6px",
+      "role": "radius-input",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-lg",
+      "figma": "Observed rounded-[8px] (23 uses)",
+      "value": "8px",
+      "role": "radius-card",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-xl",
+      "figma": "Observed rounded-[16px]",
+      "value": "16px",
+      "role": "radius-modal",
+      "status": "proposed"
+    },
+    {
+      "token": "--radius-full",
+      "figma": "Observed rounded-[999px]",
+      "value": "999px",
+      "role": "radius-pill",
+      "status": "proposed"
+    },
+    {
+      "token": "--shadow-sm",
+      "figma": "Observed shadow-[0px_1px_2px_#00000040]",
+      "value": "0 1px 2px rgba(0, 0, 0, 0.25)",
+      "role": "elevation-sm",
+      "status": "proposed"
+    },
+    {
+      "token": "--shadow-panel",
+      "figma": "effects/shadow",
+      "value": "0 4px 12px #9aa4b240",
+      "role": "elevation-panel",
+      "status": "proposed"
+    }
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

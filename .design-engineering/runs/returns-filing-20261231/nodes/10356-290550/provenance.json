@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10356:290550",
+  "slug": "step1-others",
+  "title": "Step 1: Others Tab (Prepayment & Remittances)",
+  "disposition": "in_scope",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10356-290550/figma.png",
+  "contextPath": "nodes/10356-290550/context.tsx",
+  "contextSha256": "5ba4b07edc79b9dff37ec9133c6c03d8c66f76b2cd57ded6ca1930ca81fffe78",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

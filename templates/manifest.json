@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "runId": "example-run",
+  "mode": "B",
+  "scope": {
+    "fileKey": "REPLACE",
+    "nodeIds": [
+      "1:2"
+    ],
+    "revision": null,
+    "fingerprint": null,
+    "coverageComplete": false
+  },
+  "repo": {
+    "baselineSha": null,
+    "targetBuildSha": null
+  },
+  "frames": [
+    {
+      "id": "REPLACE:1:2",
+      "status": "discovered",
+      "route": "/tickets",
+      "components": [
+        "ticket-summary"
+      ],
+      "evidence": [],
+      "requiredApprovals": []
+    }
+  ],
+  "components": [
+    {
+      "id": "ticket-summary",
+      "status": "discovered",
+      "path": "src/features/tickets/components/ticket-summary.tsx",
+      "dependsOn": [],
+      "evidence": [],
+      "requiredApprovals": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "audit",
+      "status": "ready",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [],
+      "requiredApprovals": []
+    },
+    {
+      "id": "implement-summary",
+      "status": "planned",
+      "dependsOn": [
+        "audit"
+      ],
+      "ownedPaths": [
+        "src/features/tickets/components/ticket-summary.tsx"
+      ],
+      "evidence": [],
+      "requiredApprovals": []
+    }
+  ],
+  "approvals": [],
+  "decisionsPath": "decisions.jsonl",
+  "updatedAt": null
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10356:287813",
+  "slug": "step1-income-add-modal",
+  "title": "Overlay: Add Income Modal",
+  "disposition": "in_scope_state",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10356-287813/figma.png",
+  "contextPath": "nodes/10356-287813/context.tsx",
+  "contextSha256": "4c67505723721b7bc6c9006ba89d199eaca9ae0ce293b8293479d7e0f63d129d",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

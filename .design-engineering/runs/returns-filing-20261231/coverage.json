@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "fileKey": "jBNPZYJE5jGmNmkLvLOju6",
+  "fileName": "BUFFALO-INDIVIDUAL-SS-PORTAL",
+  "targetRootNode": "jBNPZYJE5jGmNmkLvLOju6:10359:304205",
+  "targetRootName": "Returns filing",
+  "targetPage": "jBNPZYJE5jGmNmkLvLOju6:6056:62123",
+  "targetPageName": "Returns",
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "targetSectionCoverageComplete": true,
+  "fullFileCoverageComplete": false,
+  "targetSectionTotals": {
+    "topLevelFrames": 20,
+    "totalNodes": 5432,
+    "byType": {
+      "section": 1,
+      "frame": 3279,
+      "rounded-rectangle": 20,
+      "text": 1454,
+      "instance": 563,
+      "ellipse": 20,
+      "vector": 91,
+      "line": 4
+    },
+    "byRole": {
+      "section": 497,
+      "screen": 20,
+      "container": 2759,
+      "asset": 135,
+      "content": 1454,
+      "component": 563,
+      "overlay": 4
+    },
+    "uniqueInstanceNames": 24,
+    "topInstances": {
+      "Button": 220,
+      "Navigation Item": 107,
+      "Dropdown Icon": 88,
+      "Chevron Icon": 35,
+      "Notification Icon": 20,
+      "Arrow Left": 20,
+      "Profile Icon": 19,
+      "Chevron Down": 19,
+      "Icons / linear / trash": 10,
+      "Section Toggle Icon": 5,
+      "Upload Icon": 3,
+      "Icons / linear / edit": 2,
+      "Loading / Fading ring": 2,
+      "Close": 2,
+      "Copy icon": 2,
+      "Collapse Icon": 1,
+      "Profile Avatar": 1,
+      "Profile Toggle Icon": 1,
+      "Search Icon": 1,
+      "Calendar Icon": 1,
+      "Page Size Toggle": 1,
+      "Previous Page Icon": 1,
+      "Next Page Icon": 1,
+      "Close Icon": 1
+    }
+  },
+  "returnsPageDirectChildren": [
+    {
+      "nodeId": "6056:62125",
+      "type": "section",
+      "name": "Returns",
+      "disposition": "excluded_pending_H1"
+    },
+    {
+      "nodeId": "6056:80526",
+      "type": "frame",
+      "name": "wrapper",
+      "disposition": "excluded_pending_H1"
+    },
+    {
+      "nodeId": "10350:282221",
+      "type": "frame",
+      "name": "Returns/File Returns",
+      "disposition": "excluded_pending_H1"
+    },
+    {
+      "nodeId": "10359:304205",
+      "type": "section",
+      "name": "Returns filing",
+      "disposition": "in_scope_target"
+    },
+    {
+      "nodeId": "10363:306851",
+      "type": "frame",
+      "name": "Assessment Table Area",
+      "disposition": "excluded_pending_H1"
+    },
+    {
+      "nodeId": "10356:285977",
+      "type": "frame",
+      "name": "Frame 1618869446",
+      "disposition": "excluded_pending_H1"
+    }
+  ],
+  "documentPagesCount": 31,
+  "otherDevelopmentReadyPagesNotExpanded": [
+    {
+      "nodeId": "17:87779",
+      "name": "User Authy."
+    },
+    {
+      "nodeId": "5677:271982",
+      "name": "Account"
+    },
+    {
+      "nodeId": "6238:144493",
+      "name": "Bill Management"
+    },
+    {
+      "nodeId": "10338:257534",
+      "name": "Assessment"
+    },
+    {
+      "nodeId": "6340:292535",
+      "name": "Requests"
+    },
+    {
+      "nodeId": "6361:103239",
+      "name": "Validate Receipt"
+    },
+    {
+      "nodeId": "8450:63070",
+      "name": "Audit Trail"
+    },
+    {
+      "nodeId": "4704:282098",
+      "name": "Comps."
+    }
+  ],
+  "missingViewports": [
+    "mobile (320px/375px)",
+    "tablet (768px/1024px) \u2014 all 20 frames in section 10359:304205 are desktop 1440x960 only"
+  ],
+  "updatedAt": "2026-12-31T15:10:00Z"
+}

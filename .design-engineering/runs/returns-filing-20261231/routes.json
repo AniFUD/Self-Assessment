@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "routes": [
+    {
+      "pathname": "/returns",
+      "layout": "src/app/(portal)/layout.tsx",
+      "page": "src/app/(portal)/returns/page.tsx",
+      "shell": "sidebar-expanded",
+      "frames": [
+        "jBNPZYJE5jGmNmkLvLOju6:10350:282898"
+      ],
+      "urlParams": [
+        "q",
+        "year",
+        "page",
+        "pageSize"
+      ],
+      "authContract": "BLOCKED_PENDING_EXISTING_REPO_OR_FRD",
+      "states": [
+        "default",
+        "filtered",
+        "empty",
+        "loading",
+        "error"
+      ]
+    },
+    {
+      "pathname": "/returns/file",
+      "layout": "src/app/(portal)/returns/file/layout.tsx",
+      "page": "src/app/(portal)/returns/file/page.tsx",
+      "shell": "wizard-compact",
+      "frames": [
+        "jBNPZYJE5jGmNmkLvLOju6:10350:283617",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:286457",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:287054",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:287813",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:288337",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:289387",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:290005",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:290298",
+        "jBNPZYJE5jGmNmkLvLOju6:10356:290550",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:296821",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:301947",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:302503",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:302956",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:303307",
+        "jBNPZYJE5jGmNmkLvLOju6:10363:304534",
+        "jBNPZYJE5jGmNmkLvLOju6:10363:305141",
+        "jBNPZYJE5jGmNmkLvLOju6:10363:305470",
+        "jBNPZYJE5jGmNmkLvLOju6:10363:306246"
+      ],
+      "excludedDuplicateFrames": [
+        "jBNPZYJE5jGmNmkLvLOju6:10356:288887"
+      ],
+      "urlParams": [
+        "year",
+        "step",
+        "tab"
+      ],
+      "wizardSteps": [
+        {
+          "step": "income-statement",
+          "label": "Statement of Income (Gross Annual)",
+          "tabs": [
+            "income",
+            "deductions",
+            "adjustments",
+            "withheld-taxes",
+            "others"
+          ]
+        },
+        {
+          "step": "accommodation",
+          "label": "Mandatory Accommodation Disclosure",
+          "tabs": []
+        },
+        {
+          "step": "support-staff",
+          "label": "Support staff",
+          "tabs": [
+            "registered",
+            "unregistered"
+          ]
+        },
+        {
+          "step": "assets",
+          "label": "Assets",
+          "tabs": []
+        },
+        {
+          "step": "reliefs",
+          "label": "Other Disclosure of Reliefs",
+          "tabs": []
+        }
+      ],
+      "overlays": [
+        "add-income-modal",
+        "processing-overlay",
+        "save-or-submit-modal",
+        "confirm-submit-modal"
+      ],
+      "authContract": "BLOCKED_PENDING_EXISTING_REPO_OR_FRD"
+    }
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

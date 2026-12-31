@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10363:305141",
+  "slug": "step3-support-staff-unregistered",
+  "desktopLayout": "Compact 49px TopBar + 180px PageHeader + 3-column wizard body (280px Filing Queue stepper | 760px form workspace | 400px Returns Review summary)",
+  "responsiveRules": {
+    "desktop_1440": "Match exact reference widths and flex/grid structure",
+    "tablet_768_1024": "Collapse 256px sidebar to drawer; stack 400px Returns Review panel below or into collapsible summary drawer on <1024px",
+    "mobile_320_375": "Single-column stack: top bar + horizontal/dropdown step selector + full-width form + sticky/collapsible Returns Review bar; no horizontal overflow"
+  },
+  "absolutePositioningExceptions": [
+    "none \u2014 use flex/grid layout"
+  ],
+  "confidence": "high_desktop_proposed_mobile"
+}

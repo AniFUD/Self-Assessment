@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "confirmedExactDuplicates": [
+    {
+      "canonical": "jBNPZYJE5jGmNmkLvLOju6:10356:288337",
+      "duplicate": "jBNPZYJE5jGmNmkLvLOju6:10356:288887",
+      "verification": "100% identical normalized JSX, text content, CSS tokens, and node count (301) from live get_design_context.",
+      "recommendedAction": "Exclude 10356:288887 at H1/H2."
+    }
+  ],
+  "overlayStateFamily": [
+    {
+      "baseScreen": "jBNPZYJE5jGmNmkLvLOju6:10359:296821",
+      "overlays": [
+        {
+          "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:301947",
+          "state": "processing_loading_overlay"
+        },
+        {
+          "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:302503",
+          "state": "save_or_submit_choice_modal"
+        },
+        {
+          "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:302956",
+          "state": "confirm_submit_destructive_modal"
+        }
+      ],
+      "recommendedAction": "Model as modal/overlay UI states within /returns/file, not separate routes."
+    }
+  ],
+  "distinctStatePairsConfirmedNotDuplicates": [
+    {
+      "nodes": [
+        "jBNPZYJE5jGmNmkLvLOju6:10363:304534",
+        "jBNPZYJE5jGmNmkLvLOju6:10363:305141"
+      ],
+      "difference": "Step 3 Support Staff REGISTERED tab (Taxpayer ID + Owner Payer ID) vs UNREGISTERED tab (Full name + Address)."
+    },
+    {
+      "nodes": [
+        "jBNPZYJE5jGmNmkLvLOju6:10359:296821",
+        "jBNPZYJE5jGmNmkLvLOju6:10359:303307"
+      ],
+      "difference": "10359:303307 shows 'Support Staff' heading over Accommodation Disclosure fields + 'Tax due' header metric (flagged as design copy discrepancy)."
+    }
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

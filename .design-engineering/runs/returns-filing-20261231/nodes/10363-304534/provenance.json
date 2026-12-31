@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10363:304534",
+  "slug": "step3-support-staff-registered",
+  "title": "Step 3: Support Staff \u2014 Registered Tab",
+  "disposition": "in_scope",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10363-304534/figma.png",
+  "contextPath": "nodes/10363-304534/context.tsx",
+  "contextSha256": "dbed84b2af7d7eded489cd29aad4b435c07f0a1a882c439de94b5c42c9c8a93f",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

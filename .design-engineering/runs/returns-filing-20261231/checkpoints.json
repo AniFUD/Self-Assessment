@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "activeCheckpoint": "COMPLETE",
+  "checkpoints": [
+    {
+      "id": "H1",
+      "name": "Repository Target & Inventory Scope Approval",
+      "status": "approved",
+      "approvedBy": "user",
+      "approvedAt": "2026-12-31T18:20:00Z"
+    },
+    {
+      "id": "H2",
+      "name": "Architecture, Tokens, Component Graph & Route Plan Approval",
+      "status": "approved",
+      "approvedBy": "user",
+      "approvedAt": "2026-12-31T18:20:00Z"
+    },
+    {
+      "id": "H3",
+      "name": "Foundations & Pilot Screen QA Approval",
+      "status": "approved",
+      "note": "Proceeded through A5 chunks and A6 QA after user 'Continue' and 'Run A6 QA'; formal deviation sign-off (DEC-006 WCAG contrast + Pilot pixelmatch) consolidated at H4.",
+      "updatedAt": "2026-12-31T18:56:00Z",
+      "approvedBy": "user",
+      "approvedAt": "2026-12-31T19:04:00Z"
+    },
+    {
+      "id": "H4",
+      "name": "Final Integrated Production Build & Release QA",
+      "status": "approved",
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md",
+        ".design-engineering/runs/returns-filing-20261231/tasks/A4-foundations-and-pilot/handoff.json",
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "updatedAt": "2026-12-31T18:56:00Z",
+      "approvedBy": "user",
+      "approvedAt": "2026-12-31T19:04:00Z"
+    }
+  ]
+}

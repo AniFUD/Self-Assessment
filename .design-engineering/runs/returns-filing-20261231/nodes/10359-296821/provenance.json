@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10359:296821",
+  "slug": "step2-accommodation",
+  "title": "Step 2: Mandatory Accommodation Disclosure",
+  "disposition": "in_scope",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10359-296821/figma.png",
+  "contextPath": "nodes/10359-296821/context.tsx",
+  "contextSha256": "39a0456ad160b302f2cbc1e648f0fdb116fd588c4672ea92184a980a8758d05c",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

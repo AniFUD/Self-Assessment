@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10350:282898",
+  "slug": "returns-list",
+  "desktopLayout": "2-column app shell: 256px fixed sidebar + fluid main workspace (1184px at 1440px) containing 48px TopBar, 180px PageHeader, FilterBar, and scrollable DataTable",
+  "responsiveRules": {
+    "desktop_1440": "Match exact reference widths and flex/grid structure",
+    "tablet_768_1024": "Collapse 256px sidebar to drawer; stack 400px Returns Review panel below or into collapsible summary drawer on <1024px",
+    "mobile_320_375": "Single-column stack: top bar + horizontal/dropdown step selector + full-width form + sticky/collapsible Returns Review bar; no horizontal overflow"
+  },
+  "absolutePositioningExceptions": [
+    "none \u2014 use flex/grid layout"
+  ],
+  "confidence": "high_desktop_proposed_mobile"
+}

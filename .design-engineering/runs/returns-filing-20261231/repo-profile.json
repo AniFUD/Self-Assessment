@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "workspaceRoot": "/Users/odunayo/eTax Returns 2",
+  "isGitRepo": false,
+  "baselineSha": null,
+  "existingNextJsAppDetected": false,
+  "packageJsonPresent": false,
+  "lockfilePresent": false,
+  "presentTopLevelEntries": [
+    ".agents",
+    "AGENTS.md",
+    "docs",
+    "scripts",
+    "templates"
+  ],
+  "toolchain": {
+    "python3": "3.9.6",
+    "git": "2.54.0",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "npx": "11.13.0",
+    "pnpm": null
+  },
+  "mcpServers": {
+    "figma-dev-mode-mcp-server": {
+      "status": "connected_and_functional",
+      "verifiedTools": [
+        "get_metadata",
+        "get_variable_defs"
+      ]
+    },
+    "figma_figma": {
+      "status": "connected_and_functional",
+      "verifiedTools": [
+        "whoami",
+        "get_metadata"
+      ],
+      "authenticatedHandle": "Odun"
+    }
+  },
+  "blockers": [
+    {
+      "id": "BLK-REPO-001",
+      "severity": "blocking",
+      "summary": "No existing Next.js application or Git repository found in /Users/odunayo/eTax Returns 2.",
+      "impact": "Cannot audit existing routes, components, tokens, API integrations, auth/permissions, or baseline lint/typecheck/tests until the existing repository is placed/pointed here OR greenfield Next.js scaffolding is explicitly approved."
+    }
+  ],
+  "updatedAt": "2026-12-31T15:10:00Z"
+}

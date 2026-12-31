@@ -1,0 +1,26 @@
+/* Example: merge with existing theme; illustrative values, not extracted Figma values. */
+:root {
+  --palette-brand-600: #3046df;
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-900: #172033;
+  --role-surface: var(--palette-neutral-0);
+  --role-text: var(--palette-neutral-900);
+  --role-action: var(--palette-brand-600);
+  --role-action-text: var(--palette-neutral-0);
+}
+@theme inline {
+  --color-surface: var(--role-surface);
+  --color-text: var(--role-text);
+  --color-action: var(--role-action);
+  --color-action-text: var(--role-action-text);
+  --font-sans: var(--font-app, ui-sans-serif, sans-serif);
+}
+@theme {
+  --spacing: 0.25rem;
+  --radius-control: 0.5rem;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --shadow-panel: 0 1px 3px rgb(0 0 0 / 0.1);
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}

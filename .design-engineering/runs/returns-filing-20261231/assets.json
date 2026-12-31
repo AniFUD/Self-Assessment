@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "assetCount": 47,
+  "assets": [
+    {
+      "filename": "35a184dffe0fcd34.png",
+      "localPath": "/assets/figma/35a184dffe0fcd34.png",
+      "varNames": [
+        "imgLogo"
+      ],
+      "format": "png",
+      "bytes": 44215,
+      "sha256": "f73d2d4411bfe274b6ecdc4ef79945c5d8660faf8dc06e694c56762068efb90c",
+      "decorative": false
+    },
+    {
+      "filename": "33416e7194fa6c1d.png",
+      "localPath": "/assets/figma/33416e7194fa6c1d.png",
+      "varNames": [
+        "imgProfileAvatar",
+        "imgProfileIcon"
+      ],
+      "format": "png",
+      "bytes": 5617,
+      "sha256": "06a149fc617fd2c7e822f8ad6811ffe2522742b187da4aca021f373c4b863e16",
+      "decorative": false
+    },
+    {
+      "filename": "fc751cb54a45580b.svg",
+      "localPath": "/assets/figma/fc751cb54a45580b.svg",
+      "varNames": [
+        "imgCollapseIcon"
+      ],
+      "format": "svg",
+      "bytes": 404,
+      "sha256": "340aa3820f24b2dfd57cdc149c7b7164cfdc03e30535c3a8cf13d83111eec1b9",
+      "decorative": true
+    },
+    {
+      "filename": "5f384c4d1d9bb05c.svg",
+      "localPath": "/assets/figma/5f384c4d1d9bb05c.svg",
+      "varNames": [
+        "imgSectionToggleIcon"
+      ],
+      "format": "svg",
+      "bytes": 355,
+      "sha256": "7d8349dff0c754d3efe37cd7248ec1e2e9cb13ded84425e4f2e6def37602b3e0",
+      "decorative": true
+    },
+    {
+      "filename": "5f8f57e250dce15f.svg",
+      "localPath": "/assets/figma/5f8f57e250dce15f.svg",
+      "varNames": [
+        "imgIconsLinearUsers"
+      ],
+      "format": "svg",
+      "bytes": 884,
+      "sha256": "e524188ea27dbb2a2dac0e9c3f907259c1d8729dbc45cb25bb0d467ad4abfd72",
+      "decorative": true
+    },
+    {
+      "filename": "0a7ab39628b187f8.svg",
+      "localPath": "/assets/figma/0a7ab39628b187f8.svg",
+      "varNames": [
+        "imgIconsLinearUsers1"
+      ],
+      "format": "svg",
+      "bytes": 789,
+      "sha256": "9c0610211861685e509e0895f40ec2f9ee2ff32b8294a86546aceb92f58b7dfe",
+      "decorative": true
+    },
+    {
+      "filename": "96aa0c44f28a6bb3.svg",
+      "localPath": "/assets/figma/96aa0c44f28a6bb3.svg",
+      "varNames": [
+        "imgIconsLinearUsers2"
+      ],
+      "format": "svg",
+      "bytes": 1044,
+      "sha256": "c23ebe92da12850deea821796dfad4b2861a6cfc9c2209a7a6c5f6894cfa12a0",
+      "decorative": true
+    },
+    {
+      "filename": "1c855c235953ccc4.svg",
+      "localPath": "/assets/figma/1c855c235953ccc4.svg",
+      "varNames": [
+        "imgIconsLinearUsers3"
+      ],
+      "format": "svg",
+      "bytes": 741,
+      "sha256": "ce4689a0a4e5b14b139b8b6858e81f92bd5e57d3b394b6e9e222f82c52dcdd77",
+      "decorative": true
+    },
+    {
+      "filename": "0cd255dcf3e500fe.svg",
+      "localPath": "/assets/figma/0cd255dcf3e500fe.svg",
+      "varNames": [
+        "imgIconsLinearUsers4"
+      ],
+      "format": "svg",
+      "bytes": 922,
+      "sha256": "5b84ff5cc340028852b2d3076506052f924d9af8c232cd3dfb27c22ede7e75db",
+      "decorative": true
+    },
+    {
+      "filename": "fe408e029df86b06.svg",
+      "localPath": "/assets/figma/fe408e029df86b06.svg",
+      "varNames": [
+        "imgIconsLinearUsers5"
+      ],
+      "format": "svg",
+      "bytes": 1081,
+      "sha256": "d8031cca4db24b727adb28755b3ff134bc462446d46ea3d659e7ee7029f1c71a",
+      "decorative": true
+    },
+    {
+      "filename": "af052cab60f91e53.svg",
+      "localPath": "/assets/figma/af052cab60f91e53.svg",
+      "varNames": [
+        "imgIconsLinearUsers6"
+      ],
+      "format": "svg",
+      "bytes": 1125,
+      "sha256": "13500dbd9a2efe6ec8975321636b51d95c978d6bb4dcee555b16b4625da36bd6",
+      "decorative": true
+    },
+    {
+      "filename": "1d55a40a39770543.svg",
+      "localPath": "/assets/figma/1d55a40a39770543.svg",
+      "varNames": [
+        "imgIconsLinearUsers7"
+      ],
+      "format": "svg",
+      "bytes": 1041,
+      "sha256": "fa4190bd6d767408e736f31c563165ccce667e8cfdd0ded5d18af63c45991a73",
+      "decorative": true
+    },
+    {
+      "filename": "e96f12fbc1586cb7.svg",
+      "localPath": "/assets/figma/e96f12fbc1586cb7.svg",
+      "varNames": [
+        "imgIconsLinearUsers8"
+      ],
+      "format": "svg",
+      "bytes": 1016,
+      "sha256": "cb1f6957309f8c2bdd8ec315276d812a2513530803d6892f3c090285ba640e4f",
+      "decorative": true
+    },
+    {
+      "filename": "c2c3a7d94b842f22.svg",
+      "localPath": "/assets/figma/c2c3a7d94b842f22.svg",
+      "varNames": [
+        "imgIconsLinearUsers9"
+      ],
+      "format": "svg",
+      "bytes": 846,
+      "sha256": "efc007e1d2b3a3cccafde35cc0e971ffc94a41398be08726656cacff6886c3d1",
+      "decorative": true
+    },
+    {
+      "filename": "e31164a404297692.svg",
+      "localPath": "/assets/figma/e31164a404297692.svg",
+      "varNames": [
+        "imgIconsLinearUsers10"
+      ],
+      "format": "svg",
+      "bytes": 1538,
+      "sha256": "8ef7d09cdc7cf877c407359752b7800558d5f9e974cb240f32a57998f5c27907",
+      "decorative": true
+    },
+    {
+      "filename": "d34a703dbe1b9e36.svg",
+      "localPath": "/assets/figma/d34a703dbe1b9e36.svg",
+      "varNames": [
+        "imgIconsLinearUsers11"
+      ],
+      "format": "svg",
+      "bytes": 1021,
+      "sha256": "c2cce1d44cddfbb3ebf1ea89a726a274feda6e2282795d2350ede5d38a144824",
+      "decorative": true
+    },
+    {
+      "filename": "28d2f37566bf280c.svg",
+      "localPath": "/assets/figma/28d2f37566bf280c.svg",
+      "varNames": [
+        "imgNotificationIcon"
+      ],
+      "format": "svg",
+      "bytes": 989,
+      "sha256": "e6386e254165b93f89ff74a511aed8c53b77508aaa15371a462be143a3ab12d1",
+      "decorative": true
+    },
+    {
+      "filename": "8bb513a6a777c633.svg",
+      "localPath": "/assets/figma/8bb513a6a777c633.svg",
+      "varNames": [
+        "imgEllipse1"
+      ],
+      "format": "svg",
+      "bytes": 229,
+      "sha256": "96f070543fec3110034df17558657754cb0cd7ee4ec54f2810bfa19f1c1c7662",
+      "decorative": true
+    },
+    {
+      "filename": "59930fb355970a85.svg",
+      "localPath": "/assets/figma/59930fb355970a85.svg",
+      "varNames": [
+        "imgProfileToggleIcon",
+        "imgChevronDown"
+      ],
+      "format": "svg",
+      "bytes": 324,
+      "sha256": "c101c00639dfe3f210f646f6736667b5e2db549da88043a47d5f4efa53f45d75",
+      "decorative": true
+    },
+    {
+      "filename": "92f206f641b5b73e.svg",
+      "localPath": "/assets/figma/92f206f641b5b73e.svg",
+      "varNames": [
+        "imgArrowLeft"
+      ],
+      "format": "svg",
+      "bytes": 356,
+      "sha256": "9aa63862804582ca36e48e4f71de48ddcbdca05e64e1c87055bba02846c01091",
+      "decorative": true
+    },
+    {
+      "filename": "2335ad8daa0ec18a.svg",
+      "localPath": "/assets/figma/2335ad8daa0ec18a.svg",
+      "varNames": [
+        "imgDropdownIcon"
+      ],
+      "format": "svg",
+      "bytes": 337,
+      "sha256": "62cf87914b61bd80ce88d56469510ef1eb88b95d14d465af727f5cd5f73ebfb5",
+      "decorative": true
+    },
+    {
+      "filename": "4028e5c6018a896a.svg",
+      "localPath": "/assets/figma/4028e5c6018a896a.svg",
+      "varNames": [
+        "imgField"
+      ],
+      "format": "svg",
+      "bytes": 251,
+      "sha256": "fdeae29731bb6e97386e23bf31e943c15c5b28c86ce35491fe0ed58960c1cd4e",
+      "decorative": true
+    },
+    {
+      "filename": "7b88b852d5b57520.svg",
+      "localPath": "/assets/figma/7b88b852d5b57520.svg",
+      "varNames": [
+        "imgIconsLinearFileStack"
+      ],
+      "format": "svg",
+      "bytes": 644,
+      "sha256": "1165c1dc02c7cb39ca2a3cfc1e0cf41c1f009997e877383f033cfd00107b63c8",
+      "decorative": true
+    },
+    {
+      "filename": "8f5f423c1b86d771.svg",
+      "localPath": "/assets/figma/8f5f423c1b86d771.svg",
+      "varNames": [
+        "imgSearchIcon"
+      ],
+      "format": "svg",
+      "bytes": 444,
+      "sha256": "e1e8ce3696df76c03e658cc3051a8d04c34f6810bce8b5122dc7bcbac96f1a5b",
+      "decorative": true
+    },
+    {
+      "filename": "b7741286f6828bbb.svg",
+      "localPath": "/assets/figma/b7741286f6828bbb.svg",
+      "varNames": [
+        "imgCalendarIcon"
+      ],
+      "format": "svg",
+      "bytes": 799,
+      "sha256": "7f02d79f7affec67b1d290337d57c35197d729c93b617b012b06348b8c749af4",
+      "decorative": true
+    },
+    {
+      "filename": "2225d83728781d51.svg",
+      "localPath": "/assets/figma/2225d83728781d51.svg",
+      "varNames": [
+        "imgPageSizeToggle"
+      ],
+      "format": "svg",
+      "bytes": 324,
+      "sha256": "899799a7595911781cdac447df1b21bd8407c71223fd74f8fc1e58d80cbca964",
+      "decorative": true
+    },
+    {
+      "filename": "5b00214f992d1a18.svg",
+      "localPath": "/assets/figma/5b00214f992d1a18.svg",
+      "varNames": [
+        "imgPreviousPageIcon"
+      ],
+      "format": "svg",
+      "bytes": 347,
+      "sha256": "ae56f8136335deb0c5d0793fce4d49b034bb03fab5a15c4598cff30e1e5267fd",
+      "decorative": true
+    },
+    {
+      "filename": "34c188e6a9a90bac.svg",
+      "localPath": "/assets/figma/34c188e6a9a90bac.svg",
+      "varNames": [
+        "imgNextPageIcon"
+      ],
+      "format": "svg",
+      "bytes": 348,
+      "sha256": "51119ee780aec83743f7c1824f5773135862e5906faef95b7905d0b4cfce7318",
+      "decorative": true
+    },
+    {
+      "filename": "1faf4371c5965259.svg",
+      "localPath": "/assets/figma/1faf4371c5965259.svg",
+      "varNames": [
+        "imgChevronIcon",
+        "imgChevronIcon1"
+      ],
+      "format": "svg",
+      "bytes": 336,
+      "sha256": "69d9b417f36fc148fdd11f1e2121a3a5df73c3c0cb54c9dd2ce83a3bf51f5126",
+      "decorative": true
+    },
+    {
+      "filename": "8389c86f67599efe.svg",
+      "localPath": "/assets/figma/8389c86f67599efe.svg",
+      "varNames": [
+        "imgIconsLinearPlus",
+        "imgIconsLinearPlus1"
+      ],
+      "format": "svg",
+      "bytes": 367,
+      "sha256": "5c5067f328d56e20442ae3409085e6d90aa2c92604c7cffdef51f914d56aee9f",
+      "decorative": true
+    },
+    {
+      "filename": "5d6b76408067c983.svg",
+      "localPath": "/assets/figma/5d6b76408067c983.svg",
+      "varNames": [
+        "imgChevronIcon"
+      ],
+      "format": "svg",
+      "bytes": 336,
+      "sha256": "eb7b2cd9a4b1f4f062c6674bb35e1c59e279320f980131c3ef0cd35c4c0f3b47",
+      "decorative": true
+    },
+    {
+      "filename": "182deef91d73e04f.svg",
+      "localPath": "/assets/figma/182deef91d73e04f.svg",
+      "varNames": [
+        "imgIconsLinearPlus"
+      ],
+      "format": "svg",
+      "bytes": 367,
+      "sha256": "54f3a510d3389911340e68c9243209c7198d3c9148c13dbf8c3bc14ef6195d0f",
+      "decorative": true
+    },
+    {
+      "filename": "2a4dc24e6b3fe8f2.svg",
+      "localPath": "/assets/figma/2a4dc24e6b3fe8f2.svg",
+      "varNames": [
+        "imgFields"
+      ],
+      "format": "svg",
+      "bytes": 259,
+      "sha256": "695717b27918f82d06baa973d04f5c9c3f85275e6fc165c9142c1c45a84f7682",
+      "decorative": true
+    },
+    {
+      "filename": "a977884a990ced50.svg",
+      "localPath": "/assets/figma/a977884a990ced50.svg",
+      "varNames": [
+        "imgIconsLinearTrash"
+      ],
+      "format": "svg",
+      "bytes": 808,
+      "sha256": "ed56562d55c121ecb375d30293678978c647a215411249621019a944571f81f5",
+      "decorative": true
+    },
+    {
+      "filename": "165958aa6ea69490.svg",
+      "localPath": "/assets/figma/165958aa6ea69490.svg",
+      "varNames": [
+        "imgDropdownIcon1",
+        "imgDropdownIcon2"
+      ],
+      "format": "svg",
+      "bytes": 344,
+      "sha256": "d4404f2a9f6bb4d7263116f1e1614b4fd997efb4cbe1560caacc83646bc60c57",
+      "decorative": true
+    },
+    {
+      "filename": "b56fa30a01d3eca5.svg",
+      "localPath": "/assets/figma/b56fa30a01d3eca5.svg",
+      "varNames": [
+        "imgField1",
+        "imgField2"
+      ],
+      "format": "svg",
+      "bytes": 251,
+      "sha256": "151deb0da98485655dc8bb95d27b04bd29b92d9e17ae8bca14378a7ded7d0987",
+      "decorative": true
+    },
+    {
+      "filename": "294da0318eafa6f0.svg",
+      "localPath": "/assets/figma/294da0318eafa6f0.svg",
+      "varNames": [
+        "imgCloseIcon"
+      ],
+      "format": "svg",
+      "bytes": 322,
+      "sha256": "a22b15ee06186fcf2b63ef82146882470290f0d577f230b7f6271c42313925c2",
+      "decorative": true
+    },
+    {
+      "filename": "647fc52ac73e1a74.svg",
+      "localPath": "/assets/figma/647fc52ac73e1a74.svg",
+      "varNames": [
+        "imgField2"
+      ],
+      "format": "svg",
+      "bytes": 251,
+      "sha256": "fca1bca9f0747fd62680aa4b8786edc72604f52a3747d2f6e8adec9a64b1ffa6",
+      "decorative": true
+    },
+    {
+      "filename": "14f6116e145e6a08.svg",
+      "localPath": "/assets/figma/14f6116e145e6a08.svg",
+      "varNames": [
+        "imgIconsLinearEdit"
+      ],
+      "format": "svg",
+      "bytes": 901,
+      "sha256": "8d146c4fff844f03c59cfe95e03af192e9e27858d277134c9b9944e718b5c4b3",
+      "decorative": true
+    },
+    {
+      "filename": "0b971f78d482b77c.svg",
+      "localPath": "/assets/figma/0b971f78d482b77c.svg",
+      "varNames": [
+        "imgField1",
+        "imgField2"
+      ],
+      "format": "svg",
+      "bytes": 251,
+      "sha256": "20e0a2ddcf2649948d4eb9e7e3738f575462b789541e1279674a1e7eecc67886",
+      "decorative": true
+    },
+    {
+      "filename": "d9c6160ec7ecbff0.svg",
+      "localPath": "/assets/figma/d9c6160ec7ecbff0.svg",
+      "varNames": [
+        "imgDropdownIcon2",
+        "imgDropdownIcon1",
+        "imgDropdownIcon3"
+      ],
+      "format": "svg",
+      "bytes": 337,
+      "sha256": "10c08cb6e3f31691ecfb653d559942e5299e70d0a2371fdd5295463528b3315e",
+      "decorative": true
+    },
+    {
+      "filename": "2a804043cbb670df.svg",
+      "localPath": "/assets/figma/2a804043cbb670df.svg",
+      "varNames": [
+        "imgDropdownIcon3",
+        "imgDropdownIcon2",
+        "imgDropdownIcon1"
+      ],
+      "format": "svg",
+      "bytes": 325,
+      "sha256": "c765cace0567cd192cf7c03bcbaff6bc153505e80b94cff13f4f9a633994f98f",
+      "decorative": true
+    },
+    {
+      "filename": "9366ee57147eb8fb.svg",
+      "localPath": "/assets/figma/9366ee57147eb8fb.svg",
+      "varNames": [
+        "imgDropdownIcon4"
+      ],
+      "format": "svg",
+      "bytes": 902,
+      "sha256": "eeef26d24883e0033595d9702bdf59408fd561acc61ed3c66d32576735a35890",
+      "decorative": true
+    },
+    {
+      "filename": "842a6539be69e4ba.svg",
+      "localPath": "/assets/figma/842a6539be69e4ba.svg",
+      "varNames": [
+        "imgRotor"
+      ],
+      "format": "svg",
+      "bytes": 9978,
+      "sha256": "f457d64c6a52b6e2df4579f301e4abbd5efbfbe442f6a2c3afaab0f6479570e6",
+      "decorative": true
+    },
+    {
+      "filename": "a5f3f6ac66586ee6.svg",
+      "localPath": "/assets/figma/a5f3f6ac66586ee6.svg",
+      "varNames": [
+        "imgClose"
+      ],
+      "format": "svg",
+      "bytes": 319,
+      "sha256": "1b6d8a5ea20890a830440d3bd5a961925ae70f4995d72141d8f049f8999b0b7b",
+      "decorative": true
+    },
+    {
+      "filename": "ae1853da2d223203.svg",
+      "localPath": "/assets/figma/ae1853da2d223203.svg",
+      "varNames": [
+        "imgCopyIcon"
+      ],
+      "format": "svg",
+      "bytes": 677,
+      "sha256": "8837d7d5cda1dfa54887c2882be355c31e746133b4729e9b3bd4e2807b8e6bf2",
+      "decorative": true
+    },
+    {
+      "filename": "a1f60b304c14ae32.svg",
+      "localPath": "/assets/figma/a1f60b304c14ae32.svg",
+      "varNames": [
+        "imgUploadIcon"
+      ],
+      "format": "svg",
+      "bytes": 769,
+      "sha256": "6be25cbfaaf9b54668d83226dfdd00546b06e3da8590f2789b8143b64a2d26c1",
+      "decorative": true
+    }
+  ]
+}

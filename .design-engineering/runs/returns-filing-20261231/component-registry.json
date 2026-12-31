@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "canonicalId": "button",
+      "layer": "atom",
+      "repoPath": "src/components/ui/button.tsx",
+      "dependsOn": [],
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger",
+        "chip"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "input-field",
+      "layer": "atom",
+      "repoPath": "src/components/ui/input-field.tsx",
+      "dependsOn": [],
+      "variants": [
+        "text",
+        "currency-ngn",
+        "date",
+        "search"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "dropdown-field",
+      "layer": "atom",
+      "repoPath": "src/components/ui/dropdown-field.tsx",
+      "dependsOn": [],
+      "variants": [
+        "select",
+        "year-filter"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "notice-banner",
+      "layer": "atom",
+      "repoPath": "src/components/ui/notice-banner.tsx",
+      "dependsOn": [],
+      "variants": [
+        "info",
+        "warning",
+        "brand"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "file-upload-field",
+      "layer": "molecule",
+      "repoPath": "src/components/ui/file-upload-field.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "pdf-5mb"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "modal-dialog",
+      "layer": "molecule",
+      "repoPath": "src/components/ui/modal-dialog.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "form",
+        "choice",
+        "destructive-confirm"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "loading-overlay",
+      "layer": "molecule",
+      "repoPath": "src/components/ui/loading-overlay.tsx",
+      "dependsOn": [],
+      "variants": [
+        "blocking-spinner"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "top-bar",
+      "layer": "organism",
+      "repoPath": "src/components/layout/top-bar.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "full-with-sidebar",
+        "compact-with-brand"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "app-shell",
+      "layer": "template",
+      "repoPath": "src/components/layout/app-shell.tsx",
+      "dependsOn": [
+        "top-bar"
+      ],
+      "variants": [
+        "sidebar-expanded",
+        "wizard-compact"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "returns-header",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/returns-header.tsx",
+      "dependsOn": [
+        "button",
+        "dropdown-field"
+      ],
+      "variants": [
+        "list",
+        "wizard"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "filter-bar",
+      "layer": "molecule",
+      "repoPath": "src/features/returns/components/filter-bar.tsx",
+      "dependsOn": [
+        "input-field",
+        "dropdown-field"
+      ],
+      "variants": [
+        "returns-list"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "returns-table",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/returns-table.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "paginated-list"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "wizard-step-nav",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/wizard-step-nav.tsx",
+      "dependsOn": [],
+      "variants": [
+        "5-step-queue"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "tax-breakdown-panel",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/tax-breakdown-panel.tsx",
+      "dependsOn": [],
+      "variants": [
+        "returns-review-summary"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "income-statement-step",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/income-statement-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner",
+        "modal-dialog"
+      ],
+      "variants": [
+        "income",
+        "deductions",
+        "adjustments",
+        "withheld-taxes",
+        "others"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "accommodation-step",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/accommodation-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "mandatory-disclosure"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "support-staff-step",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/support-staff-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field"
+      ],
+      "variants": [
+        "registered",
+        "unregistered"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "assets-step",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/assets-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "asset-disclosure"
+      ],
+      "status": "planned",
+      "owner": null
+    },
+    {
+      "canonicalId": "reliefs-step",
+      "layer": "organism",
+      "repoPath": "src/features/returns/components/reliefs-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "file-upload-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "accordion-reliefs"
+      ],
+      "status": "planned",
+      "owner": null
+    }
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

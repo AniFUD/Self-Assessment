@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": 1,
+  "runId": "returns-filing-20261231",
+  "mode": "A",
+  "scope": {
+    "fileKey": "jBNPZYJE5jGmNmkLvLOju6",
+    "nodeIds": [
+      "10359:304205"
+    ],
+    "revision": null,
+    "fingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+    "coverageComplete": true
+  },
+  "repo": {
+    "baselineSha": null,
+    "targetBuildSha": null
+  },
+  "frames": [
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10350:282898",
+      "status": "verified",
+      "route": "/returns",
+      "slug": "returns-list",
+      "title": "My Tax Returns List Workspace",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "filter-bar",
+        "returns-table",
+        "button"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-282898/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-282898/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-282898/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10350:283617",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-income-initial",
+      "title": "Step 1: Income \u2014 Category Chips (Initial)",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-283617/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-283617/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10350-283617/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:286457",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-income-expanded",
+      "title": "Step 1: Income \u2014 Unearned & Capital Gains Open",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-286457/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-286457/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-286457/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:287054",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-income-entries",
+      "title": "Step 1: Income \u2014 Selected Income Entry Rows",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287054/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287054/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287054/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:287813",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-income-add-modal",
+      "title": "Overlay: Add Income Modal",
+      "disposition": "in_scope_state",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step",
+        "modal-dialog"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287813/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287813/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-287813/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:288337",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-income-multi-entry",
+      "title": "Step 1: Income \u2014 Multiple Income Rows (Canonical)",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288337/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288337/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288337/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:288887",
+      "status": "excluded",
+      "route": "/returns/file",
+      "slug": "step1-income-duplicate",
+      "title": "Duplicate of #06 (10356:288337)",
+      "disposition": "exclude_candidate",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288887/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288887/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-288887/figma.png"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2"
+      ],
+      "reason": "Confirmed 100% exact duplicate of 10356:288337; excluded at H1."
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:289387",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-deductions",
+      "title": "Step 1: Deductions Tab",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-289387/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-289387/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-289387/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:290005",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-adjustments",
+      "title": "Step 1: Adjustments Tab",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290005/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290005/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290005/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:290298",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-withheld-taxes",
+      "title": "Step 1: Withheld Taxes Tab",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290298/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290298/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290298/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10356:290550",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step1-others",
+      "title": "Step 1: Others Tab (Prepayment & Remittances)",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "income-statement-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290550/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290550/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10356-290550/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10359:296821",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step2-accommodation",
+      "title": "Step 2: Mandatory Accommodation Disclosure",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "accommodation-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-296821/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-296821/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-296821/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10359:301947",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "overlay-processing",
+      "title": "Overlay: Processing Request Spinner",
+      "disposition": "in_scope_state",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "accommodation-step",
+        "loading-overlay"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-301947/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-301947/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-301947/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10359:302503",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "overlay-save-or-submit",
+      "title": "Overlay: Save Progress / Submit Choice Modal",
+      "disposition": "in_scope_state",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "accommodation-step",
+        "modal-dialog"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302503/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302503/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302503/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10359:302956",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "overlay-confirm-submit",
+      "title": "Overlay: Final Submit Confirmation Modal",
+      "disposition": "in_scope_state",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "accommodation-step",
+        "modal-dialog"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302956/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302956/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-302956/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10359:303307",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step2-accommodation-post-save",
+      "title": "Step 2: Accommodation Post-Save (Title Defect)",
+      "disposition": "in_scope_clarify",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "accommodation-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-303307/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-303307/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10359-303307/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10363:304534",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step3-support-staff-registered",
+      "title": "Step 3: Support Staff \u2014 Registered Tab",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "support-staff-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-304534/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-304534/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-304534/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10363:305141",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step3-support-staff-unregistered",
+      "title": "Step 3: Support Staff \u2014 Unregistered Tab",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "support-staff-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305141/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305141/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305141/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10363:305470",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step4-assets",
+      "title": "Step 4: Assets Disclosure",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "assets-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305470/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305470/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-305470/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    },
+    {
+      "id": "jBNPZYJE5jGmNmkLvLOju6:10363:306246",
+      "status": "verified",
+      "route": "/returns/file",
+      "slug": "step5-reliefs",
+      "title": "Step 5: Other Disclosure of Reliefs",
+      "disposition": "in_scope",
+      "viewport": "1440x960",
+      "components": [
+        "app-shell",
+        "top-bar",
+        "returns-header",
+        "wizard-step-nav",
+        "tax-breakdown-panel",
+        "reliefs-step"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-306246/provenance.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-306246/layout-intent.json",
+        ".design-engineering/runs/returns-filing-20261231/nodes/10363-306246/figma.png",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H1",
+        "H2",
+        "H4"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "button",
+      "status": "verified",
+      "path": "src/components/ui/button.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "input-field",
+      "status": "verified",
+      "path": "src/components/ui/input-field.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "dropdown-field",
+      "status": "verified",
+      "path": "src/components/ui/dropdown-field.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "notice-banner",
+      "status": "verified",
+      "path": "src/components/ui/notice-banner.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "file-upload-field",
+      "status": "verified",
+      "path": "src/components/ui/file-upload-field.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "modal-dialog",
+      "status": "verified",
+      "path": "src/components/ui/modal-dialog.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "loading-overlay",
+      "status": "verified",
+      "path": "src/components/ui/loading-overlay.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "top-bar",
+      "status": "verified",
+      "path": "src/components/layout/top-bar.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "app-shell",
+      "status": "verified",
+      "path": "src/components/layout/app-shell.tsx",
+      "dependsOn": [
+        "top-bar"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "returns-header",
+      "status": "verified",
+      "path": "src/features/returns/components/returns-header.tsx",
+      "dependsOn": [
+        "button",
+        "dropdown-field"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "filter-bar",
+      "status": "verified",
+      "path": "src/features/returns/components/filter-bar.tsx",
+      "dependsOn": [
+        "input-field",
+        "dropdown-field"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "returns-table",
+      "status": "verified",
+      "path": "src/features/returns/components/returns-table.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "wizard-step-nav",
+      "status": "verified",
+      "path": "src/features/returns/components/wizard-step-nav.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "tax-breakdown-panel",
+      "status": "verified",
+      "path": "src/features/returns/components/tax-breakdown-panel.tsx",
+      "dependsOn": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "income-statement-step",
+      "status": "verified",
+      "path": "src/features/returns/components/income-statement-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner",
+        "modal-dialog"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "accommodation-step",
+      "status": "verified",
+      "path": "src/features/returns/components/accommodation-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "support-staff-step",
+      "status": "verified",
+      "path": "src/features/returns/components/support-staff-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "assets-step",
+      "status": "verified",
+      "path": "src/features/returns/components/assets-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "reliefs-step",
+      "status": "verified",
+      "path": "src/features/returns/components/reliefs-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "file-upload-field",
+        "notice-banner"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A0-repo-audit",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/repo-profile.json",
+        ".design-engineering/runs/returns-filing-20261231/component-index.json",
+        ".design-engineering/runs/returns-filing-20261231/baseline-checks.json"
+      ],
+      "requiredApprovals": [
+        "H1"
+      ]
+    },
+    {
+      "id": "A1-inventory",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/inventory.jsonl",
+        ".design-engineering/runs/returns-filing-20261231/coverage.json",
+        ".design-engineering/runs/returns-filing-20261231/duplicates.json"
+      ],
+      "requiredApprovals": [
+        "H1"
+      ]
+    },
+    {
+      "id": "A2-node-context-and-tokens",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/token-map.json",
+        ".design-engineering/runs/returns-filing-20261231/token-exceptions.jsonl",
+        ".design-engineering/runs/returns-filing-20261231/token-proposal.md"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "A3-component-route-interaction-plan",
+      "status": "verified",
+      "dependsOn": [],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/component-plan.json",
+        ".design-engineering/runs/returns-filing-20261231/component-registry.json",
+        ".design-engineering/runs/returns-filing-20261231/routes.json",
+        ".design-engineering/runs/returns-filing-20261231/route-plan.md",
+        ".design-engineering/runs/returns-filing-20261231/state-matrix.json",
+        ".design-engineering/runs/returns-filing-20261231/interaction-contracts.json"
+      ],
+      "requiredApprovals": [
+        "H2"
+      ]
+    },
+    {
+      "id": "A4-foundations-and-pilot",
+      "status": "verified",
+      "dependsOn": [
+        "A0-repo-audit",
+        "A1-inventory",
+        "A2-node-context-and-tokens",
+        "A3-component-route-interaction-plan"
+      ],
+      "ownedPaths": [
+        "package.json",
+        "tsconfig.json",
+        "next.config.ts",
+        "postcss.config.mjs",
+        "eslint.config.mjs",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        "src/styles/tokens.css",
+        "src/app",
+        "src/components",
+        "src/features/returns",
+        "public/assets",
+        "tests"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/assets.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md",
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json",
+        ".design-engineering/runs/returns-filing-20261231/tasks/A4-foundations-and-pilot/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-1-returns-list",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/layout/portal-sidebar.tsx",
+        "src/features/returns/fixtures/returns-list-fixture.ts",
+        "src/features/returns/components/returns-list-workspace.tsx",
+        "src/app/returns/page.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-2-step1-tabs",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/features/returns/fixtures/returns-filing-fixture.ts",
+        "src/features/returns/components/income-statement-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-3-accommodation-and-overlays",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/ui/loading-overlay.tsx",
+        "src/features/returns/components/submission-modals.tsx",
+        "src/features/returns/components/accommodation-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A5-chunk-4-staff-assets-reliefs",
+      "status": "verified",
+      "dependsOn": [
+        "A4-foundations-and-pilot"
+      ],
+      "ownedPaths": [
+        "src/components/ui/file-upload-field.tsx",
+        "src/features/returns/components/support-staff-step.tsx",
+        "src/features/returns/components/assets-step.tsx",
+        "src/features/returns/components/reliefs-step.tsx"
+      ],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/tasks/A5-all-chunks/handoff.json"
+      ],
+      "requiredApprovals": []
+    },
+    {
+      "id": "A6-integration-and-release-qa",
+      "status": "verified",
+      "dependsOn": [
+        "A5-chunk-1-returns-list",
+        "A5-chunk-2-step1-tabs",
+        "A5-chunk-3-accommodation-and-overlays",
+        "A5-chunk-4-staff-assets-reliefs"
+      ],
+      "ownedPaths": [],
+      "evidence": [
+        ".design-engineering/runs/returns-filing-20261231/qa/release-report.json",
+        ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md"
+      ],
+      "requiredApprovals": [
+        "H4"
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "H1",
+      "scope": "greenfield-nextjs-repo-and-section-10359:304205-exclude-10356:288887",
+      "decision": "approved",
+      "approver": "user",
+      "timestamp": "2026-12-31T18:20:00Z",
+      "evidence": ".design-engineering/runs/returns-filing-20261231/coverage.json"
+    },
+    {
+      "id": "H2",
+      "scope": "tokens-43-components-19-routes-2-responsive-policy-copy-normalization",
+      "decision": "approved",
+      "approver": "user",
+      "timestamp": "2026-12-31T18:20:00Z",
+      "evidence": ".design-engineering/runs/returns-filing-20261231/route-plan.md"
+    },
+    {
+      "id": "H3",
+      "scope": "foundations-and-pilot-wcag-contrast-and-visual-deviations",
+      "decision": "approved",
+      "approver": "user",
+      "timestamp": "2026-12-31T19:04:00Z",
+      "evidence": ".design-engineering/runs/returns-filing-20261231/qa/visual-report.md"
+    },
+    {
+      "id": "H4",
+      "scope": "integrated-production-build-and-release-qa-with-accepted-deviations",
+      "decision": "approved",
+      "approver": "user",
+      "timestamp": "2026-12-31T19:04:00Z",
+      "evidence": ".design-engineering/runs/returns-filing-20261231/qa/release-report.json"
+    }
+  ],
+  "decisionsPath": "decisions.jsonl",
+  "updatedAt": "2026-12-31T19:04:00Z"
+}

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "codeConnectMappingsFound": 0,
+  "existingRepoComponentsReused": 0,
+  "note": "Pending BLK-REPO-001: if existing Next.js repo provides Button, Input, Select, Modal, AppShell, Table, map and reuse them before creating any new component.",
+  "components": [
+    {
+      "id": "button",
+      "layer": "atom",
+      "path": "src/components/ui/button.tsx",
+      "dependsOn": [],
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger",
+        "chip"
+      ],
+      "consumers": 20,
+      "clientBoundary": "leaf_interactive"
+    },
+    {
+      "id": "input-field",
+      "layer": "atom",
+      "path": "src/components/ui/input-field.tsx",
+      "dependsOn": [],
+      "variants": [
+        "text",
+        "currency-ngn",
+        "date",
+        "search"
+      ],
+      "consumers": 18,
+      "clientBoundary": "leaf_interactive"
+    },
+    {
+      "id": "dropdown-field",
+      "layer": "atom",
+      "path": "src/components/ui/dropdown-field.tsx",
+      "dependsOn": [],
+      "variants": [
+        "select",
+        "year-filter"
+      ],
+      "consumers": 17,
+      "clientBoundary": "leaf_interactive"
+    },
+    {
+      "id": "notice-banner",
+      "layer": "atom",
+      "path": "src/components/ui/notice-banner.tsx",
+      "dependsOn": [],
+      "variants": [
+        "info",
+        "warning",
+        "brand"
+      ],
+      "consumers": 16,
+      "clientBoundary": "server_safe"
+    },
+    {
+      "id": "file-upload-field",
+      "layer": "molecule",
+      "path": "src/components/ui/file-upload-field.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "pdf-5mb"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "modal-dialog",
+      "layer": "molecule",
+      "path": "src/components/ui/modal-dialog.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "form",
+        "choice",
+        "destructive-confirm"
+      ],
+      "consumers": 3,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "loading-overlay",
+      "layer": "molecule",
+      "path": "src/components/ui/loading-overlay.tsx",
+      "dependsOn": [],
+      "variants": [
+        "blocking-spinner"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "top-bar",
+      "layer": "organism",
+      "path": "src/components/layout/top-bar.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "full-with-sidebar",
+        "compact-with-brand"
+      ],
+      "consumers": 20,
+      "clientBoundary": "server_with_menu_leaf"
+    },
+    {
+      "id": "app-shell",
+      "layer": "template",
+      "path": "src/components/layout/app-shell.tsx",
+      "dependsOn": [
+        "top-bar"
+      ],
+      "variants": [
+        "sidebar-expanded",
+        "wizard-compact"
+      ],
+      "consumers": 20,
+      "clientBoundary": "server_layout"
+    },
+    {
+      "id": "returns-header",
+      "layer": "organism",
+      "path": "src/features/returns/components/returns-header.tsx",
+      "dependsOn": [
+        "button",
+        "dropdown-field"
+      ],
+      "variants": [
+        "list",
+        "wizard"
+      ],
+      "consumers": 20,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "filter-bar",
+      "layer": "molecule",
+      "path": "src/features/returns/components/filter-bar.tsx",
+      "dependsOn": [
+        "input-field",
+        "dropdown-field"
+      ],
+      "variants": [
+        "returns-list"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "returns-table",
+      "layer": "organism",
+      "path": "src/features/returns/components/returns-table.tsx",
+      "dependsOn": [
+        "button"
+      ],
+      "variants": [
+        "paginated-list"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "wizard-step-nav",
+      "layer": "organism",
+      "path": "src/features/returns/components/wizard-step-nav.tsx",
+      "dependsOn": [],
+      "variants": [
+        "5-step-queue"
+      ],
+      "consumers": 19,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "tax-breakdown-panel",
+      "layer": "organism",
+      "path": "src/features/returns/components/tax-breakdown-panel.tsx",
+      "dependsOn": [],
+      "variants": [
+        "returns-review-summary"
+      ],
+      "consumers": 19,
+      "clientBoundary": "server_or_reactive_leaf"
+    },
+    {
+      "id": "income-statement-step",
+      "layer": "organism",
+      "path": "src/features/returns/components/income-statement-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner",
+        "modal-dialog"
+      ],
+      "variants": [
+        "income",
+        "deductions",
+        "adjustments",
+        "withheld-taxes",
+        "others"
+      ],
+      "consumers": 9,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "accommodation-step",
+      "layer": "organism",
+      "path": "src/features/returns/components/accommodation-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "mandatory-disclosure"
+      ],
+      "consumers": 5,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "support-staff-step",
+      "layer": "organism",
+      "path": "src/features/returns/components/support-staff-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field"
+      ],
+      "variants": [
+        "registered",
+        "unregistered"
+      ],
+      "consumers": 2,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "assets-step",
+      "layer": "organism",
+      "path": "src/features/returns/components/assets-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "asset-disclosure"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    },
+    {
+      "id": "reliefs-step",
+      "layer": "organism",
+      "path": "src/features/returns/components/reliefs-step.tsx",
+      "dependsOn": [
+        "button",
+        "input-field",
+        "dropdown-field",
+        "file-upload-field",
+        "notice-banner"
+      ],
+      "variants": [
+        "accordion-reliefs"
+      ],
+      "consumers": 1,
+      "clientBoundary": "client_leaf"
+    }
+  ],
+  "assetInventory": {
+    "uniqueFigmaMcpAssetUrls": 20,
+    "note": "Assets must be downloaded locally via curl -L into public/assets/ or src/assets/icons/ during A4 (never use temporary 7-day Figma URLs at runtime)."
+  },
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

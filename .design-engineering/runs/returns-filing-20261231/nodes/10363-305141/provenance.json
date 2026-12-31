@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nodeKey": "jBNPZYJE5jGmNmkLvLOju6:10363:305141",
+  "slug": "step3-support-staff-unregistered",
+  "title": "Step 3: Support Staff \u2014 Unregistered Tab",
+  "disposition": "in_scope",
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "unit": "px"
+  },
+  "screenshotPath": "nodes/10363-305141/figma.png",
+  "contextPath": "nodes/10363-305141/context.tsx",
+  "contextSha256": "891a7c2bfe6419dc1f2a2ce94a51a8255091c7f8d3b2d0c283778659419ea202",
+  "assetReferenceCount": 1,
+  "sourceFingerprint": "c8c8056d5ae0d059b786e139ad811f28a66fef3e33654f072a61a45368738ee6",
+  "extractedVia": "figma_figma.get_design_context",
+  "extractedAt": "2026-12-31T18:18:00Z"
+}

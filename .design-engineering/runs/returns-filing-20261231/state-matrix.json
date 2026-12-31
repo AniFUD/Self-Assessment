@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "states": [
+    {
+      "target": "/returns",
+      "state": "loaded_list",
+      "source": "observed (10350:282898)",
+      "status": "planned"
+    },
+    {
+      "target": "/returns",
+      "state": "empty_or_error",
+      "source": "inferred_required_by_qa",
+      "status": "planned"
+    },
+    {
+      "target": "step1-income",
+      "state": "chip_select_and_add_modal",
+      "source": "observed (10350:283617..10356:288337)",
+      "status": "planned"
+    },
+    {
+      "target": "step1-income",
+      "state": "remove_income_row",
+      "source": "observed (trash icon on 10356:287054, 10356:288337)",
+      "status": "planned"
+    },
+    {
+      "target": "step1-tabs",
+      "state": "switch_deductions_adjustments_wht_others",
+      "source": "observed (10356:289387..290550)",
+      "status": "planned"
+    },
+    {
+      "target": "step2-accommodation",
+      "state": "form_edit_and_save",
+      "source": "observed (10359:296821)",
+      "status": "planned"
+    },
+    {
+      "target": "wizard-submission",
+      "state": "processing_spinner",
+      "source": "observed (10359:301947)",
+      "status": "planned"
+    },
+    {
+      "target": "wizard-submission",
+      "state": "save_or_submit_choice",
+      "source": "observed (10359:302503)",
+      "status": "planned"
+    },
+    {
+      "target": "wizard-submission",
+      "state": "destructive_final_submit_confirm",
+      "source": "observed (10359:302956)",
+      "status": "blocked_pending_api_contract"
+    },
+    {
+      "target": "step3-support-staff",
+      "state": "registered_vs_unregistered_tab",
+      "source": "observed (10363:304534, 10363:305141)",
+      "status": "planned"
+    },
+    {
+      "target": "step4-assets",
+      "state": "asset_form_entry",
+      "source": "observed (10363:305470)",
+      "status": "planned"
+    },
+    {
+      "target": "step5-reliefs",
+      "state": "accordion_toggle_and_pdf_upload",
+      "source": "observed (10363:306246)",
+      "status": "planned"
+    }
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

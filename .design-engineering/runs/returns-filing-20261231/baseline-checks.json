@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "name": "git-status",
+      "command": "git status -sb",
+      "exitCode": 128,
+      "status": "failed_preexisting_not_a_repo",
+      "note": "Not a git repository"
+    },
+    {
+      "name": "package-scripts",
+      "command": "N/A",
+      "exitCode": null,
+      "status": "skipped_no_package_json",
+      "note": "No package.json present; cannot run lint/typecheck/test/build"
+    }
+  ],
+  "updatedAt": "2026-12-31T15:10:00Z"
+}

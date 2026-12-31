@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "prototypeNote": "Figma MCP get_design_context provides static frame structure; prototype Smart Animate timings not exposed. Native CSS transitions with prefers-reduced-motion will be used.",
+  "taxCalculationAuthority": "BLOCKED_PENDING_BACKEND_OR_FRD \u2014 Right-hand RETURNS REVIEW panel values (Statutory total, Net adjustment, Total relief, Withholding tax, Deductions, Total Income, Chargeable Income, Net Payable Income, Total Assessable, Consolidated Relief, Tax Charged) must bind to existing calculation service/API or deterministic fixture; do not invent Nigerian PITA tax math without approval.",
+  "destructiveSubmissionGuard": "Final submit ('YES, SUBMIT' on 10359:302956) is irreversible per Figma copy; requires explicit backend contract or test fixture guard.",
+  "keyboardAndA11y": [
+    "All modal overlays trap focus, close on Escape (except non-dismissible processing spinner with aria-live='polite'), and restore trigger focus.",
+    "Tabs (Income/Deductions/Adjustments/WHT/Others; Registered/Unregistered) implement WAI-ARIA tablist with arrow-key navigation.",
+    "Relief accordions use native <button aria-expanded aria-controls>.",
+    "PDF upload enforces .pdf and <= 5MB client-side validation with accessible status/error messages."
+  ],
+  "updatedAt": "2026-12-31T18:18:00Z"
+}

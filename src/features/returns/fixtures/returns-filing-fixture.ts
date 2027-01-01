@@ -90,9 +90,11 @@ export const INCOME_CHIPS: readonly IncomeCategoryChip[] = [
   { id: "grants", tabId: "income", groupId: "earned", label: "Grants", fieldLabel: "Grants" },
   { id: "prizes-awards", tabId: "income", groupId: "earned", label: "Prizes and Awards", fieldLabel: "Prizes and Awards" },
 
-  // INCOME — Unearned Income (Distinguishes Short-Term FII vs Long-Term Taxable)
-  { id: "dividend", tabId: "income", groupId: "unearned", label: "Dividend", fieldLabel: "Dividend (FII Excluded)" },
-  { id: "interest-short-term", tabId: "income", groupId: "unearned", label: "Interest on Short-Term Securities", fieldLabel: "Interest on Short-Term Securities (FII Excluded)" },
+  // INCOME — Unearned Income (Distinguishes Final-Tax / Exempt vs Ordinarily Taxable)
+  { id: "dividend", tabId: "income", groupId: "unearned", label: "Dividend", fieldLabel: "Dividend (Final Tax / FII)" },
+  { id: "interest-short-term", tabId: "income", groupId: "unearned", label: "Interest on Short-Term Securities", fieldLabel: "Interest on Short-Term Securities (Final Tax)" },
+  { id: "corporate-bond-interest", tabId: "income", groupId: "unearned", label: "Corporate Bond Interest", fieldLabel: "Corporate Bond Interest (Final Tax)" },
+  { id: "government-bond-income", tabId: "income", groupId: "unearned", label: "Government Bond Income", fieldLabel: "Federal/State Government Bonds (Exempt)" },
   { id: "interest-long-term", tabId: "income", groupId: "unearned", label: "Interest on Long-Term Securities", fieldLabel: "Interest on Long-Term Securities" },
   { id: "interest", tabId: "income", groupId: "unearned", label: "Interest", fieldLabel: "Interest" },
   { id: "royalty", tabId: "income", groupId: "unearned", label: "Royalty", fieldLabel: "Royalty" },
@@ -108,12 +110,8 @@ export const INCOME_CHIPS: readonly IncomeCategoryChip[] = [
   { id: "digital-assets", tabId: "income", groupId: "capital-gains", label: "Digital/Virtual Assets", fieldLabel: "Digital/Virtual Assets" },
   { id: "chargeable-gains-deduction", tabId: "income", groupId: "capital-gains", label: "Chargeable Gains Deduction", fieldLabel: "Chargeable Gains Deduction" },
 
-  // DEDUCTIONS (FII items are auto-synced read-only from Unearned Income to prevent duplication)
-  { id: "ded-pension", tabId: "deductions", groupId: "other-deductions", label: "Pension", fieldLabel: "Pension" },
+  // DEDUCTIONS (FII and Non-Taxable/Exempt Incomes are auto-populated read-only from INCOME to prevent duplication)
   { id: "ded-other", tabId: "deductions", groupId: "other-deductions", label: "Other Deductions", fieldLabel: "Other Deductions" },
-  { id: "ded-gratuities", tabId: "deductions", groupId: "other-deductions", label: "Gratuities", fieldLabel: "Gratuities" },
-  { id: "ded-securities", tabId: "deductions", groupId: "other-deductions", label: "Income from Securities", fieldLabel: "Income from Securities" },
-  { id: "ded-comp-loss", tabId: "deductions", groupId: "other-deductions", label: "Compensation for Loss of Employment", fieldLabel: "Compensation for Loss of Employment" },
 
   // ADJUSTMENTS (Add-Backs & Balancing Charge vs Allowable Deductions, Balancing Allowances, Losses, Capital Allowance)
   { id: "adj-add-backs", tabId: "adjustments", groupId: "adjustments", label: "Add-Backs", fieldLabel: "Add-Backs" },
@@ -154,6 +152,9 @@ export const DEFAULT_ACCOMMODATION_STATE: AccommodationFormState = {
   rentReceiptFileName: null,
   rentReceiptAmount: "",
   rentReceiptValidated: false,
+  eligibleMonthsInYear: "12",
+  totalMonthsCovered: "12",
+  tenantSharePercent: "100",
 };
 
 export const DEFAULT_RELIEFS_STATE: ReliefsFormState = {
@@ -310,9 +311,10 @@ export function calculateWorkspaceNtaaTax(params: {
   const byCategory = (catId: string) =>
     sumKobo(entries.filter((e) => e.categoryId === catId).map((e) => nairaToKobo(e.amount)));
 
-  // Step 1 — Earned Income
+  // Step 1 & 2 — Earned Income, Qualifying Statutory Pension/Gratuity & CLO
   const employmentIncomeKobo = byCategory("employment");
   const cloDeclaredKobo = byCategory("compensation-loss");
+  const exemptPensionGratuityKobo = byCategory("pensions") + byCategory("gratuity");
   const otherEarnedIncomeExclCloKobo = sumKobo(
     entries
       .filter(
@@ -320,14 +322,18 @@ export function calculateWorkspaceNtaaTax(params: {
           e.tabId === "income" &&
           e.groupId === "earned" &&
           e.categoryId !== "employment" &&
-          e.categoryId !== "compensation-loss",
+          e.categoryId !== "compensation-loss" &&
+          e.categoryId !== "pensions" &&
+          e.categoryId !== "gratuity",
       )
       .map((e) => nairaToKobo(e.amount)),
   );
 
-  // Step 2 — Unearned Income & FII (zero double counting)
+  // Step 2.4 — Unearned Income, Final-Tax FII, Exempt Gov Bonds & Taxable Annuity
   const dividendsKobo = byCategory("dividend");
   const shortTermSecuritiesInterestKobo = byCategory("interest-short-term");
+  const corporateBondInterestFinalTaxKobo = byCategory("corporate-bond-interest");
+  const governmentBondExemptKobo = byCategory("government-bond-income");
   const longTermSecuritiesInterestKobo = byCategory("interest-long-term");
   const annuityKobo = byCategory("annuities");
   const otherTaxableUnearnedKobo = sumKobo(
@@ -338,13 +344,15 @@ export function calculateWorkspaceNtaaTax(params: {
           e.groupId === "unearned" &&
           e.categoryId !== "dividend" &&
           e.categoryId !== "interest-short-term" &&
+          e.categoryId !== "corporate-bond-interest" &&
+          e.categoryId !== "government-bond-income" &&
           e.categoryId !== "interest-long-term" &&
           e.categoryId !== "annuities",
       )
       .map((e) => nairaToKobo(e.amount)),
   );
 
-  // Step 3 — Capital Gains
+  // Step 3 — Chargeable Gains (CLO excess is added once inside computeNtaa2026Tax)
   const chargeableGainsDeductionKobo = byCategory("chargeable-gains-deduction");
   const grossCapitalGainsKobo = sumKobo(
     entries
@@ -357,7 +365,7 @@ export function calculateWorkspaceNtaaTax(params: {
       .map((e) => nairaToKobo(e.amount)),
   );
 
-  // Step 4 — Adjustments & Existing Reliefs
+  // Step 4 — Permitted Adjustments & Losses
   const addBacksAndBalancingChargeKobo =
     byCategory("adj-add-backs") + byCategory("adj-balancing-charge");
   const allowableAdjustmentsAndLossesKobo =
@@ -372,7 +380,7 @@ export function calculateWorkspaceNtaaTax(params: {
       .map((e) => nairaToKobo(e.amount)),
   );
 
-  // Step 6 — Post-Tax Credits
+  // Step 7 — Eligible Post-Tax Credits
   const whtCreditsKobo = sumKobo(
     entries.filter((e) => e.tabId === "withheld-taxes").map((e) => nairaToKobo(e.amount)),
   );
@@ -380,14 +388,21 @@ export function calculateWorkspaceNtaaTax(params: {
     entries.filter((e) => e.tabId === "others").map((e) => nairaToKobo(e.amount)),
   );
 
+  const eligibleMonths = Number.parseInt(accommodation.eligibleMonthsInYear, 10);
+  const totalMonths = Number.parseInt(accommodation.totalMonthsCovered, 10);
+  const tenantShare = Number.parseInt(accommodation.tenantSharePercent, 10);
+
   return computeNtaa2026Tax({
     assessmentYear,
     filingDate,
     employmentIncomeKobo,
     otherEarnedIncomeExclCloKobo,
+    exemptPensionGratuityKobo,
     cloDeclaredKobo,
     dividendsKobo,
     shortTermSecuritiesInterestKobo,
+    corporateBondInterestFinalTaxKobo,
+    governmentBondExemptKobo,
     longTermSecuritiesInterestKobo,
     otherTaxableUnearnedKobo,
     annuityKobo,
@@ -411,6 +426,9 @@ export function calculateWorkspaceNtaaTax(params: {
       receiptUploaded: Boolean(accommodation.rentReceiptFileName),
       receiptValidated: accommodation.rentReceiptValidated,
       receiptAmountKobo: nairaToKobo(accommodation.rentReceiptAmount),
+      eligibleMonthsInYear: Number.isFinite(eligibleMonths) && eligibleMonths > 0 ? eligibleMonths : 12,
+      totalMonthsCovered: Number.isFinite(totalMonths) && totalMonths > 0 ? totalMonths : 12,
+      tenantSharePercent: Number.isFinite(tenantShare) && tenantShare > 0 ? tenantShare : 100,
     },
   });
 }

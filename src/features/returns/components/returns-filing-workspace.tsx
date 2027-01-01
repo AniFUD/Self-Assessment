@@ -172,8 +172,8 @@ export function ReturnsFilingWorkspace({
         <ReturnsHeader
           year={year}
           onYearChange={setYear}
-          summaryLabel={isNtaa2026Year ? "Final Tax Payable" : "Statutory Total"}
-          summaryKobo={isNtaa2026Year ? taxResult.finalTaxPayableKobo : 0}
+          summaryLabel={isNtaa2026Year ? "Net Assessment Balance" : "Statutory Total"}
+          summaryKobo={isNtaa2026Year ? taxResult.netAssessmentBalanceKobo : 0}
           isCredit={isNtaa2026Year && taxResult.balancePosition === "NEGATIVE_CREDIT"}
         />
 

@@ -93,13 +93,13 @@ test.describe("Mode A — Full Route E2E & WCAG 2.2 AA Gates (All 19 Unique Scre
     });
     await page.waitForSelector('[data-ready="true"]');
 
-    // Late filing (2027-06-15 = 3 months past 2027-03-31) shows Section 101 penalties in RETURNS REVIEW
+    // Late filing (2027-06-15 = 3 months past 2027-03-31) shows Section 101 filing penalty in RETURNS REVIEW
     const review = page.getByRole("complementary", { name: "Returns review" });
     await expect(review).toContainText("NTAA 2025 (2026)");
-    await expect(review).toContainText("CRA abolished from 2026 (₦0.00)");
-    await expect(review).toContainText("Late Filing Penalty (3m)");
+    await expect(review).toContainText("CRA abolished (₦0.00)");
+    await expect(review).toContainText("Late Filing Penalty (3m, §101)");
     await expect(review).toContainText("200,000.00");
-    await expect(review).toContainText("Total Bill Payable");
+    await expect(review).toContainText("Total Collectible");
 
     // Regime subtitle is removed from filing page header
     await expect(

@@ -156,17 +156,39 @@ export function SubmissionModals({
             <div className="mt-1 flex w-full flex-col gap-3 text-left">
               <div className="rounded-[4px] border border-border-subtle bg-surface-canvas p-3 text-[12px] leading-[18px] text-neutral-700">
                 <div className="flex justify-between">
-                  <span>Final Tax Payable</span>
+                  <span>Net Assessment Balance</span>
                   <span className="font-medium text-neutral-950 tabular-nums">
-                    {formatSignedNairaKobo(taxResult.finalTaxPayableKobo)}
+                    {formatSignedNairaKobo(taxResult.netAssessmentBalanceKobo)}
                   </span>
                 </div>
-                {taxResult.totalStatutoryPenaltiesKobo > 0 ? (
-                  <div className="mt-1 flex justify-between text-error-strong">
-                    <span>Section 101 Penalties ({taxResult.monthsLate}m late)</span>
+                {taxResult.creditPositionKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-brand-800">
+                    <span>Credit Position (Subject to Audit/Set-Off)</span>
                     <span className="font-medium tabular-nums">
-                      {formatSignedNairaKobo(taxResult.totalStatutoryPenaltiesKobo)}
+                      {formatSignedNairaKobo(taxResult.creditPositionKobo)}
                     </span>
+                  </div>
+                ) : null}
+                {taxResult.lateFilingPenaltyKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Filing Penalty (§101, {taxResult.monthsLate}m late)</span>
+                    <span className="font-medium tabular-nums">
+                      {formatSignedNairaKobo(taxResult.lateFilingPenaltyKobo)}
+                    </span>
+                  </div>
+                ) : null}
+                {taxResult.latePaymentPenaltyKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Payment Penalty (10%, §65)</span>
+                    <span className="font-medium tabular-nums">
+                      {formatSignedNairaKobo(taxResult.latePaymentPenaltyKobo)}
+                    </span>
+                  </div>
+                ) : null}
+                {taxResult.interestStatus === "INTEREST_PENDING_POLICY" ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Statutory Interest (§65)</span>
+                    <span className="font-medium">Pending Policy</span>
                   </div>
                 ) : null}
               </div>

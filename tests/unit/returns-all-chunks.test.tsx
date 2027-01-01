@@ -29,13 +29,55 @@ describe("Chunk A5-1 — ReturnsListWorkspace (/returns)", () => {
 });
 
 describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => {
-  it("walks through Deductions, Adjustments, Withheld Taxes, and Others tabs into Step 2", async () => {
+  it("populates non-taxable incomes from INCOME into DEDUCTIONS -> OTHER DEDUCTIONS and walks all tabs into Step 2", async () => {
     const user = userEvent.setup();
-    render(<ReturnsFilingWorkspace initialTab="deductions" />);
+    render(<ReturnsFilingWorkspace initialTab="income" />);
 
-    // Deductions chips
-    await user.click(screen.getByRole("button", { name: "Pension" }));
-    expect(screen.getByRole("textbox", { name: /Pension/i })).toBeInTheDocument();
+    // Declare non-taxable incomes on INCOME tab: Pensions (₦3,000,000), Gratuity (₦1,500,000), CLO (₦60,000,000 -> ₦50m exempt)
+    await user.click(screen.getByRole("button", { name: "Pensions" }));
+    const pensionsInput = screen.getByRole("textbox", { name: /Pensions/i });
+    await user.clear(pensionsInput);
+    await user.type(pensionsInput, "3000000");
+
+    await user.click(screen.getByRole("button", { name: "Gratuity" }));
+    const gratuityInput = screen.getByRole("textbox", { name: /Gratuity/i });
+    await user.clear(gratuityInput);
+    await user.type(gratuityInput, "1500000");
+
+    await user.click(
+      screen.getByRole("button", { name: "Compensation for Loss of Employment" }),
+    );
+    const cloInput = screen.getByRole("textbox", {
+      name: /Compensation for Loss of Employment/i,
+    });
+    await user.clear(cloInput);
+    await user.type(cloInput, "60000000");
+
+    // Verify Statutory Income (sum of all declared earned income: 3M + 1.5M + 60M = 64.5M) appears first above Total Income in RETURNS REVIEW
+    const review = screen.getByRole("complementary", { name: "Returns review" });
+    const dtLabels = Array.from(review.querySelectorAll("dt")).map((el) => el.textContent?.trim());
+    expect(dtLabels[0]).toContain("Statutory Income");
+    expect(dtLabels[1]).toContain("Total Income");
+    expect(within(review).getByText("64,500,000.00")).toBeInTheDocument();
+
+    // Switch to DEDUCTIONS tab -> verify non-taxable incomes are revealed and populated in OTHER DEDUCTIONS
+    await user.click(screen.getByRole("button", { name: "PROCEED" }));
+    expect(screen.getByRole("tab", { name: "DEDUCTIONS" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByRole("textbox", { name: /Pensions/i })).toHaveValue("3,000,000.00");
+    expect(screen.getByRole("textbox", { name: /Gratuities/i })).toHaveValue("1,500,000.00");
+    expect(
+      screen.getByRole("textbox", { name: /Compensation for Loss of Employment \(Exempt\)/i }),
+    ).toHaveValue("50,000,000.00");
+    expect(
+      screen.getByText(/Excess ₦ 10,000,000\.00 included once in Chargeable Gains/i),
+    ).toBeInTheDocument();
+
+    // Optional manual Other Deductions chip still works
+    await user.click(screen.getByRole("button", { name: "Other Deductions" }));
+    expect(screen.getByRole("textbox", { name: /Other Deductions/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "PROCEED" }));
 
     // Adjustments
@@ -100,7 +142,7 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     const review = screen.getByRole("complementary", { name: "Returns review" });
     expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
 
-    // Navigate to Step 2 Accommodation, switch to Tenant, upload receipt, validate ₦1,000,000 rent -> ₦200,000 relief
+    // Navigate to Step 2 Accommodation, switch to Tenant, upload receipt, validate ₦1,000,000 rent -> ₦200,000 pre-tax relief
     await user.click(screen.getByRole("button", { name: "Mandatory Accommodation Disclosure" }));
     await user.selectOptions(screen.getByLabelText(/Ownership Type/i), "Tenant");
     await user.type(screen.getByRole("textbox", { name: /Declared Annual Rent/i }), "1000000");
@@ -112,9 +154,11 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     });
     await user.click(screen.getByRole("button", { name: "VALIDATE RENT RECEIPT" }));
 
-    // Final Tax Payable drops from 1,950,000.00 to 1,750,000.00 (₦200,000 post-tax rent relief)
+    // NTA §30(2)(a)(vi) Revised v2.0: ₦200,000 pre-tax rent relief reduces Chargeable Income from 12,000,000 to 11,800,000
+    // Computed PIT & Net Assessment Balance drop from 1,950,000.00 to 1,914,000.00 (18% * 200,000 = 36,000 tax savings)
     expect(within(review).getByText("200,000.00")).toBeInTheDocument();
-    expect(within(review).getByText("1,750,000.00")).toBeInTheDocument();
+    expect(within(review).getByText("11,800,000.00")).toBeInTheDocument();
+    expect(within(review).getAllByText("1,914,000.00").length).toBeGreaterThanOrEqual(2);
 
     // Editing Declared Annual Rent after validation immediately resets Rent Relief to 0.00
     await user.type(screen.getByRole("textbox", { name: /Declared Annual Rent/i }), "0");

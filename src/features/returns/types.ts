@@ -66,6 +66,9 @@ export interface AccommodationFormState {
   rentReceiptFileName: string | null;
   rentReceiptAmount: string;
   rentReceiptValidated: boolean;
+  eligibleMonthsInYear: string;
+  totalMonthsCovered: string;
+  tenantSharePercent: string;
 }
 
 export interface ReliefsFormState {

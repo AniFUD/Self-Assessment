@@ -1,76 +1,100 @@
 /**
  * Exact integer kobo arithmetic utilities for Nigerian Naira (NGN, ₦).
- * 1 ₦ = 100 kobo. Half-up rounding is enforced on percentage operations.
+ * 1 ₦ = 100 kobo. Half-up rounding is enforced on percentage and ratio operations
+ * via BigInt arithmetic to prevent binary floating-point drift.
  */
 
 export type Kobo = number;
 
-export function nairaToKobo(amount: number | string): Kobo {
+/**
+ * Parses a Naira string (e.g. "1,250,000.50") or number into exact integer kobo.
+ * Rejects NaN, Infinity, or negative values by returning 0 for invalid inputs.
+ */
+export function nairaToKobo(amount: string | number): Kobo {
   if (typeof amount === "number") {
-    if (!Number.isFinite(amount)) return 0;
+    if (!Number.isFinite(amount) || amount < 0) return 0;
     return Math.round(amount * 100);
   }
   const cleaned = amount.replaceAll(",", "").replaceAll("₦", "").trim();
   if (!cleaned) return 0;
-  const negative = cleaned.startsWith("-");
-  const unsigned = negative ? cleaned.slice(1).trim() : cleaned;
-  if (!/^\d+(\.\d*)?$/.test(unsigned)) return 0;
-
-  const [wholePart = "0", fracPart = ""] = unsigned.split(".");
-  const whole = Number.parseInt(wholePart, 10);
-  if (!Number.isFinite(whole)) return 0;
-
-  const paddedFrac = (fracPart + "000").slice(0, 3);
-  let koboFrac = Number.parseInt(paddedFrac.slice(0, 2), 10);
-  const thirdDigit = Number.parseInt(paddedFrac.slice(2, 3), 10);
-  if (thirdDigit >= 5) {
-    koboFrac += 1;
-  }
-
-  const total = whole * 100 + koboFrac;
-  return negative ? -total : total;
+  const match = /^(\d+)(?:\.(\d+))?$/.exec(cleaned);
+  if (!match) return 0;
+  const whole = Number.parseInt(match[1] ?? "0", 10);
+  const fracRaw = (match[2] ?? "").slice(0, 3);
+  if (!fracRaw) return whole * 100;
+  if (fracRaw.length === 1) return whole * 100 + Number.parseInt(fracRaw, 10) * 10;
+  if (fracRaw.length === 2) return whole * 100 + Number.parseInt(fracRaw, 10);
+  // Half-up round on 3rd decimal digit
+  const firstTwo = Number.parseInt(fracRaw.slice(0, 2), 10);
+  const third = Number.parseInt(fracRaw.slice(2, 3), 10);
+  return whole * 100 + firstTwo + (third >= 5 ? 1 : 0);
 }
 
+/**
+ * Converts integer kobo to a Naira number (for display/compatibility only; never use for tax math).
+ */
 export function koboToNaira(kobo: Kobo): number {
-  if (!Number.isFinite(kobo)) return 0;
   return kobo / 100;
 }
 
 /**
- * Exact integer percentage with half-up rounding: roundHalfUp(kobo * ratePercent / 100).
+ * Computes exact half-up integer kobo for (valueKobo * numerator / denominator).
+ * Uses BigInt internally to eliminate floating-point errors on large balances.
  */
-export function percentOfKobo(kobo: Kobo, ratePercent: number): Kobo {
-  if (!Number.isFinite(kobo) || !Number.isFinite(ratePercent) || kobo === 0 || ratePercent === 0) {
+export function ratioHalfUpKobo(
+  valueKobo: Kobo,
+  numerator: number,
+  denominator: number,
+): Kobo {
+  if (
+    !Number.isFinite(valueKobo) ||
+    !Number.isFinite(numerator) ||
+    !Number.isFinite(denominator) ||
+    valueKobo <= 0 ||
+    numerator <= 0 ||
+    denominator <= 0
+  ) {
     return 0;
   }
-  const sign = kobo < 0 ? -1 : 1;
-  const absKobo = Math.abs(Math.trunc(kobo));
-  const scaled = absKobo * ratePercent;
-  const rounded = Math.floor((scaled + 50) / 100);
-  return sign * rounded;
+  const v = BigInt(Math.trunc(valueKobo));
+  const num = BigInt(Math.trunc(numerator));
+  const den = BigInt(Math.trunc(denominator));
+  const result = (2n * v * num + den) / (2n * den);
+  return Number(result);
 }
 
+/**
+ * Computes exact half-up integer kobo for a percentage (e.g. ratePercent = 21 -> 21%).
+ */
+export function percentOfKobo(amountKobo: Kobo, ratePercent: number): Kobo {
+  return ratioHalfUpKobo(amountKobo, ratePercent, 100);
+}
+
+/**
+ * Exact sum of integer kobo values.
+ */
 export function sumKobo(values: readonly Kobo[]): Kobo {
   let total = 0;
   for (const v of values) {
-    if (Number.isFinite(v)) total += Math.trunc(v);
+    total += Number.isFinite(v) ? Math.trunc(v) : 0;
   }
   return total;
 }
 
 /**
- * Formats integer kobo as signed comma-separated Naira with 2 decimals (e.g. "-1,207,500.00").
+ * Formats integer kobo as comma-separated Naira with two decimal places (e.g. "-1,207,500.00").
  */
 export function formatKobo(kobo: Kobo): string {
   const safe = Number.isFinite(kobo) ? Math.trunc(kobo) : 0;
   const negative = safe < 0;
   const abs = Math.abs(safe);
   const whole = Math.floor(abs / 100);
-  const frac = String(abs % 100).padStart(2, "0");
-  const wholeFormatted = new Intl.NumberFormat("en-NG", {
+  const frac = abs % 100;
+  const wholeStr = new Intl.NumberFormat("en-NG", {
     maximumFractionDigits: 0,
   }).format(whole);
-  return `${negative ? "-" : ""}${wholeFormatted}.${frac}`;
+  const fracStr = String(frac).padStart(2, "0");
+  return `${negative ? "-" : ""}${wholeStr}.${fracStr}`;
 }
 
 /**

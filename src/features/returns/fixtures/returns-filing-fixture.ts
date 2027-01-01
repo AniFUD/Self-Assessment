@@ -396,7 +396,6 @@ export function calculateWorkspaceNtaaTax(params: {
     assessmentYear,
     filingDate,
     employmentIncomeKobo,
-    employmentTaxedAtSource: true,
     otherEarnedIncomeExclCloKobo,
     exemptPensionGratuityKobo,
     cloDeclaredKobo,

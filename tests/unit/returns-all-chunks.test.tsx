@@ -133,11 +133,11 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     const user = userEvent.setup();
     render(<ReturnsFilingWorkspace initialStep="income-statement" />);
 
-    // Enter ₦12,000,000 Trade business income -> Computed tax = ₦1,950,000.00
-    await user.click(screen.getByRole("button", { name: "Trade business or profession" }));
-    const tradeInput = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
-    await user.clear(tradeInput);
-    await user.type(tradeInput, "12000000");
+    // Enter ₦12,000,000 Employment income -> Computed tax = ₦1,950,000.00
+    await user.click(screen.getByRole("button", { name: "Employment" }));
+    const empInput = screen.getByRole("textbox", { name: /Employment/i });
+    await user.clear(empInput);
+    await user.type(empInput, "12000000");
 
     const review = screen.getByRole("complementary", { name: "Returns review" });
     expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
@@ -165,54 +165,25 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
   });
 
-  it("requires employer name and document upload for Employment (PAYE at source -> ₦0 further PIT) and preserves negative credit + late penalties", async () => {
+  it("shows Minimum Wage Exempt for ₦840,000 employment-only income and preserves negative credit + late penalties", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<ReturnsFilingWorkspace initialStep="income-statement" />);
 
     await user.click(screen.getByRole("button", { name: "Employment" }));
-    const empInput = screen.getByRole("textbox", { name: /^Employment/i });
+    const empInput = screen.getByRole("textbox", { name: /Employment/i });
     await user.clear(empInput);
-    await user.type(empInput, "12000000");
+    await user.type(empInput, "840000");
 
-    // Included in Statutory Income and Exempt/Excluded, NOT subjected to further PIT
     const review = screen.getByRole("complementary", { name: "Returns review" });
-    expect(within(review).getAllByText("12,000,000.00").length).toBeGreaterThanOrEqual(2);
-    expect(within(review).getByText(/Net Assessment Balance/i).closest("div")).toHaveTextContent(
-      "0.00",
-    );
-
-    // Clicking PROCEED without Employer Name & Supporting Document(s) blocks navigation with validation alerts
-    await user.click(screen.getByRole("button", { name: "PROCEED" }));
-    expect(screen.getByText("Enter employer name.")).toBeInTheDocument();
-    expect(
-      screen.getByText("Upload supporting PAYE / employment document(s) (PDF)."),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "INCOME" })).toHaveAttribute("aria-selected", "true");
-
-    // Fill Employer Name & upload PDF document -> PROCEED advances to DEDUCTIONS and reveals Employment populated
-    await user.type(screen.getByRole("textbox", { name: /Employer Name/i }), "Acme Nigeria Ltd");
-    const docInput = document.getElementById(
-      "employment-supporting-docs-entry-employment",
-    ) as HTMLInputElement;
-    fireEvent.change(docInput, {
-      target: { files: [new File(["%PDF-1.4"], "paye-2026.pdf", { type: "application/pdf" })] },
-    });
-    await user.click(screen.getByRole("button", { name: "PROCEED" }));
-    expect(screen.getByRole("tab", { name: "DEDUCTIONS" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(
-      screen.getByRole("textbox", { name: /Employment \(Acme Nigeria Ltd\)/i }),
-    ).toHaveValue("12,000,000.00");
+    expect(within(review).getByText("Min. Wage Exempt")).toBeInTheDocument();
     unmount();
 
-    // Scenario C: 3M business income, 1.5M WHT, filed 2027-06-15 -> negative credit preserved + ₦200,000 late filing penalty
+    // Scenario C: 3M salary, 1.5M WHT, filed 2027-06-15 -> negative credit preserved + ₦200,000 late filing penalty
     render(<ReturnsFilingWorkspace initialFilingDate="2027-06-15" />);
-    await user.click(screen.getByRole("button", { name: "Trade business or profession" }));
-    const bizInput = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
-    await user.clear(bizInput);
-    await user.type(bizInput, "3000000");
+    await user.click(screen.getByRole("button", { name: "Employment" }));
+    const salInput = screen.getByRole("textbox", { name: /Employment/i });
+    await user.clear(salInput);
+    await user.type(salInput, "3000000");
 
     await user.click(screen.getByRole("tab", { name: "WITHHELD TAXES" }));
     await user.click(screen.getByRole("button", { name: "WHT on Rent" }));

@@ -10,7 +10,6 @@ import { InputField } from "@/components/ui/input-field";
 import { ModalDialog } from "@/components/ui/modal-dialog";
 import { formatKobo, nairaToKobo } from "@/lib/money";
 import { SPRING_INDICATOR, TRANSITION_FAST, TRANSITION_STANDARD } from "@/lib/motion";
-import { NTAA_2026_CONSTANTS } from "../lib/ntaa-2026-engine";
 import type {
   IncomeCategoryChip,
   IncomeEntryItem,
@@ -87,74 +86,10 @@ export function IncomeStatementStep({
     () =>
       entries.filter(
         (e) =>
-          e.categoryId === "dividend" ||
-          e.categoryId === "interest-short-term" ||
-          e.categoryId === "corporate-bond-interest",
+          e.categoryId === "dividend" || e.categoryId === "interest-short-term",
       ),
     [entries],
   );
-
-  const syncedNonTaxableItems = React.useMemo(() => {
-    const items: {
-      id: string;
-      label: string;
-      amountKobo: number;
-      badge: string;
-      note?: string;
-    }[] = [];
-
-    for (const entry of entries) {
-      const kobo = nairaToKobo(entry.amount);
-      if (entry.categoryId === "pensions") {
-        items.push({
-          id: `exempt-${entry.id}`,
-          label: "Pensions",
-          amountKobo: kobo,
-          badge: "Exempt · NTA §163(1)(i)",
-        });
-      } else if (entry.categoryId === "gratuity") {
-        items.push({
-          id: `exempt-${entry.id}`,
-          label: "Gratuities",
-          amountKobo: kobo,
-          badge: "Exempt · NTA §163(1)(i)",
-        });
-      } else if (entry.categoryId === "compensation-loss") {
-        const exemptKobo = Math.min(kobo, NTAA_2026_CONSTANTS.cloExemptCapKobo);
-        const excessKobo = Math.max(0, kobo - NTAA_2026_CONSTANTS.cloExemptCapKobo);
-        items.push({
-          id: `exempt-${entry.id}`,
-          label: "Compensation for Loss of Employment (Exempt)",
-          amountKobo: exemptKobo,
-          badge: "Exempt ≤ ₦50m · NTA §163(1)(l)",
-          note:
-            excessKobo > 0
-              ? `Excess ₦ ${formatKobo(excessKobo)} included once in Chargeable Gains.`
-              : undefined,
-        });
-      } else if (entry.categoryId === "government-bond-income") {
-        items.push({
-          id: `exempt-${entry.id}`,
-          label: "Federal/State Government Bonds",
-          amountKobo: kobo,
-          badge: "Exempt · NTA §163(1)(n)",
-        });
-      } else if (
-        entry.categoryId === "employment" &&
-        kobo > 0 &&
-        kobo <= NTAA_2026_CONSTANTS.minimumWageAnnualCapKobo
-      ) {
-        items.push({
-          id: `exempt-${entry.id}`,
-          label: "Qualifying Minimum-Wage Employment",
-          amountKobo: kobo,
-          badge: "Exempt ≤ ₦840k · NTA §163(1)(t)",
-        });
-      }
-    }
-
-    return items;
-  }, [entries]);
 
   const groupsForTab = TAB_GROUP_IDS[activeTab];
   const showActionCta = activeTab !== "income" || entries.length > 0;
@@ -268,11 +203,10 @@ export function IncomeStatementStep({
                 >
                   <div className="rounded-[4px] border border-border-subtle bg-surface-canvas p-3 text-[13px] leading-5 text-neutral-700">
                     <p>
-                      Under <strong>NTA 2025 / NTAA 2025 (2026 Regime)</strong>, qualifying
-                      Nigerian Dividends, Short-Term Securities Interest, and Corporate Bond
-                      Interest (final tax) declared under <strong>INCOME → Unearned Income</strong>{" "}
-                      are automatically excluded once without duplication. Final WHT on excluded
-                      income cannot offset ordinary PIT.
+                      Under <strong>NTA 2025 (2026 Regime)</strong>, Dividends and Interest on
+                      Short-Term Securities declared under <strong>INCOME → Unearned Income</strong>{" "}
+                      are automatically reflected once as Final Investment Income (FII) and excluded
+                      from normal gross income without duplication.
                     </p>
                     {syncedFiiItems.length > 0 ? (
                       <ul className="mt-2 flex flex-col gap-1 border-t border-border-subtle pt-2">
@@ -314,51 +248,6 @@ export function IncomeStatementStep({
                 expanded={expandedGroups[groupId]}
                 onToggle={() => onToggleGroup(groupId)}
               >
-                {groupId === "other-deductions" ? (
-                  <div className="flex flex-col gap-3 rounded-[4px] border border-border-subtle bg-surface-canvas p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12px] font-medium uppercase tracking-[-0.0084em] text-neutral-700">
-                        Non-Taxable / Exempt Incomes (Populated from Income)
-                      </span>
-                      <span className="text-[11px] font-medium text-brand-800">
-                        Auto-synced · No double deduction
-                      </span>
-                    </div>
-
-                    {syncedNonTaxableItems.length > 0 ? (
-                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        {syncedNonTaxableItems.map((item) => (
-                          <div key={item.id} className="flex flex-col gap-1">
-                            <InputField
-                              id={`synced-deduction-${item.id}`}
-                              label={item.label}
-                              currencyUnit="₦"
-                              value={formatKobo(item.amountKobo)}
-                              readOnly
-                              className="[&_input]:bg-surface [&_input]:px-2 [&_input]:pt-1 [&_input]:text-brand-900"
-                              labelAction={
-                                <span className="inline-flex rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-medium text-brand-900">
-                                  {item.badge}
-                                </span>
-                              }
-                            />
-                            {item.note ? (
-                              <p className="text-[11px] leading-4 text-neutral-600">{item.note}</p>
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-[12px] leading-[18px] text-neutral-600">
-                        No non-taxable incomes declared yet. Pensions, Gratuities, Exempt
-                        Compensation for Loss of Employment (up to ₦50m), Government Bond Income,
-                        and Qualifying Minimum-Wage Employment declared on the{" "}
-                        <strong>INCOME</strong> tab will automatically populate here.
-                      </p>
-                    )}
-                  </div>
-                ) : null}
-
                 <div className="flex flex-wrap gap-2">
                   {chips.map((chip) => {
                     const isSelected = selectedCategoryIds.has(chip.id);

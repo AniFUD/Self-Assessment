@@ -54,13 +54,13 @@ export function ReliefsStep({
         data-form-scroll="true"
         className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-4"
       >
-        {/* Read-only Rent Relief cross-reference enforcing single pre-tax cap */}
+        {/* Read-only Rent Relief cross-reference enforcing single post-tax application */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-border-subtle bg-surface-brand-tint px-3 py-2.5 text-[13px] text-neutral-900">
           <span>
-            <strong>2026 Rent Relief (Pre-Tax Deduction):</strong>{" "}
+            <strong>2026 Post-Tax Rent Relief:</strong>{" "}
             {rentReliefQualified
-              ? `₦ ${formatKobo(rentReliefKobo)} validated in Mandatory Accommodation Disclosure (deducted from Total Income before PIT bands).`
-              : "Not yet claimed — upload and validate rent evidence under Mandatory Accommodation Disclosure (Tenant)."}
+              ? `₦ ${formatKobo(rentReliefKobo)} validated in Mandatory Accommodation Disclosure (applied once post-tax).`
+              : "Not yet claimed — upload and validate a rent receipt under Mandatory Accommodation Disclosure (Tenant)."}
           </span>
           <button
             type="button"

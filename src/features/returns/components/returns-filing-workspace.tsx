@@ -109,6 +109,9 @@ export function ReturnsFilingWorkspace({
           groupId: chip.groupId,
           label: chip.fieldLabel,
           amount: "0.00",
+          ...(chip.id === "employment"
+            ? { employerName: "", supportingDocuments: [] }
+            : {}),
         },
       ];
     });
@@ -117,6 +120,15 @@ export function ReturnsFilingWorkspace({
   const handleUpdateEntryAmount = (entryId: string, amount: string) => {
     setEntries((prev) =>
       prev.map((item) => (item.id === entryId ? { ...item, amount } : item)),
+    );
+  };
+
+  const handleUpdateEntryMetadata = (
+    entryId: string,
+    patch: Pick<IncomeEntryItem, "employerName" | "supportingDocuments">,
+  ) => {
+    setEntries((prev) =>
+      prev.map((item) => (item.id === entryId ? { ...item, ...patch } : item)),
     );
   };
 
@@ -219,6 +231,7 @@ export function ReturnsFilingWorkspace({
                     entries={entries}
                     onToggleChip={handleToggleChip}
                     onUpdateEntryAmount={handleUpdateEntryAmount}
+                    onUpdateEntryMetadata={handleUpdateEntryMetadata}
                     onRemoveEntry={handleRemoveEntry}
                     addIncomeModalOpen={addIncomeModalOpen}
                     onCloseModal={() => setAddIncomeModalOpen(false)}

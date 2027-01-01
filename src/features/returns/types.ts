@@ -51,6 +51,8 @@ export interface IncomeEntryItem {
   groupId: IncomeGroupId;
   label: string;
   amount: string;
+  employerName?: string;
+  supportingDocuments?: readonly string[];
 }
 
 export interface AccommodationFormState {

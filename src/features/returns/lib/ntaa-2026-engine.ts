@@ -73,6 +73,8 @@ export interface Ntaa2026TaxInput {
 
   // Step 1 & 2 — Employment, Business, Retirement & CLO
   employmentIncomeKobo: Kobo;
+  /** When true, employment income has already been taxed at source (PAYE) by the employer and is excluded from further PIT. */
+  employmentTaxedAtSource?: boolean;
   /** Optional explicit override for minimum-wage employment qualification (defaults to employment > 0 && <= ₦840,000). */
   qualifyingMinimumWageEmployment?: boolean;
   otherEarnedIncomeExclCloKobo: Kobo;
@@ -157,6 +159,8 @@ export interface Ntaa2026TaxResult {
   // Step 1 & 2 — Income Classification & Exemptions
   /** Summation of all declared/inputted earned income (before exemptions/exclusions). */
   statutoryIncomeKobo: Kobo;
+  /** Employment income excluded from further PIT because PAYE was deducted at source by the employer. */
+  employmentTaxedAtSourceExcludedKobo: Kobo;
   exemptMinimumWageEmploymentKobo: Kobo;
   minimumWageExemptionEligible: boolean;
   exemptPensionGratuityKobo: Kobo;
@@ -342,14 +346,18 @@ export function computeNtaa2026Tax(input: Ntaa2026TaxInput): Ntaa2026TaxResult {
     cloDeclaredKobo,
   ]);
 
-  // NTA §163(1)(t): Exempt qualifying minimum-wage employment income without zeroing other income
+  // NTA §163(1)(t) & Employer PAYE at source:
+  // If employment income has already had PAYE deducted at source by the employer, exclude it once from further PIT.
   const minimumWageExemptionEligible =
     input.qualifyingMinimumWageEmployment !== undefined
       ? input.qualifyingMinimumWageEmployment && employmentKobo > 0
       : employmentKobo > 0 && employmentKobo <= NTAA_2026_CONSTANTS.minimumWageAnnualCapKobo;
 
-  const exemptMinimumWageEmploymentKobo = minimumWageExemptionEligible ? employmentKobo : 0;
-  const taxableEmploymentKobo = employmentKobo - exemptMinimumWageEmploymentKobo;
+  const employmentTaxedAtSourceExcludedKobo = input.employmentTaxedAtSource ? employmentKobo : 0;
+  const exemptMinimumWageEmploymentKobo =
+    !input.employmentTaxedAtSource && minimumWageExemptionEligible ? employmentKobo : 0;
+  const taxableEmploymentKobo =
+    employmentKobo - employmentTaxedAtSourceExcludedKobo - exemptMinimumWageEmploymentKobo;
 
   // NTA §§50, 163(1)(l): CLO up to ₦50m exempt; excess is a Chargeable Gain (NOT earned income)
   const exemptCloKobo = Math.min(cloDeclaredKobo, NTAA_2026_CONSTANTS.cloExemptCapKobo);
@@ -372,6 +380,7 @@ export function computeNtaa2026Tax(input: Ntaa2026TaxInput): Ntaa2026TaxResult {
   const taxableUnearnedIncomeKobo = longTermKobo + otherUnearnedKobo + taxableAnnuityKobo;
 
   const totalExemptAndFinalTaxExcludedKobo = sumKobo([
+    employmentTaxedAtSourceExcludedKobo,
     exemptMinimumWageEmploymentKobo,
     exemptPensionGratuityKobo,
     exemptCloKobo,
@@ -553,6 +562,7 @@ export function computeNtaa2026Tax(input: Ntaa2026TaxInput): Ntaa2026TaxResult {
     paymentAsOfDate,
 
     statutoryIncomeKobo,
+    employmentTaxedAtSourceExcludedKobo,
     exemptMinimumWageEmploymentKobo,
     minimumWageExemptionEligible,
     exemptPensionGratuityKobo,

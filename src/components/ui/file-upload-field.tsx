@@ -6,11 +6,16 @@ import * as React from "react";
 export interface FileUploadFieldProps {
   id: string;
   label: string;
+  required?: boolean;
+  multiple?: boolean;
   maxSizeBytes?: number;
   maxSizeLabel?: string;
   accept?: string;
   fileName?: string | null;
+  fileNames?: readonly string[];
   onFileAccepted?: (fileName: string) => void;
+  onFilesAccepted?: (fileNames: string[]) => void;
+  externalError?: string | null;
 }
 
 const FIVE_MB = 5 * 1024 * 1024;
@@ -18,46 +23,76 @@ const FIVE_MB = 5 * 1024 * 1024;
 export function FileUploadField({
   id,
   label,
+  required = false,
+  multiple = false,
   maxSizeBytes = FIVE_MB,
   maxSizeLabel = "PDF (5MB Max)",
   accept = "application/pdf,.pdf",
   fileName: controlledFileName,
+  fileNames: controlledFileNames,
   onFileAccepted,
+  onFilesAccepted,
+  externalError,
 }: FileUploadFieldProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const [internalFileName, setInternalFileName] = React.useState<string | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
-  const fileName = controlledFileName !== undefined ? controlledFileName : internalFileName;
+  const [internalFileNames, setInternalFileNames] = React.useState<string[]>([]);
+  const [internalError, setInternalError] = React.useState<string | null>(null);
+
+  const activeFileNames =
+    controlledFileNames !== undefined
+      ? controlledFileNames
+      : controlledFileName !== undefined
+        ? controlledFileName
+          ? [controlledFileName]
+          : []
+        : internalFileNames;
+
+  const displayError = internalError ?? externalError ?? null;
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(event.target.files ?? []);
+    if (files.length === 0) return;
 
-    const isPdf =
-      file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-    if (!isPdf) {
-      setError("Only PDF files are accepted.");
-      setInternalFileName(null);
-      return;
-    }
-    if (file.size > maxSizeBytes) {
-      setError("File exceeds the 5MB maximum size.");
-      setInternalFileName(null);
-      return;
+    const accepted: string[] = [];
+    for (const file of files) {
+      const isPdf =
+        file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+      if (!isPdf) {
+        setInternalError("Only PDF files are accepted.");
+        setInternalFileNames([]);
+        return;
+      }
+      if (file.size > maxSizeBytes) {
+        setInternalError("File exceeds the 5MB maximum size.");
+        setInternalFileNames([]);
+        return;
+      }
+      accepted.push(file.name);
     }
 
-    setError(null);
-    setInternalFileName(file.name);
-    onFileAccepted?.(file.name);
+    setInternalError(null);
+    const nextNames = multiple
+      ? Array.from(new Set([...activeFileNames, ...accepted]))
+      : accepted.slice(0, 1);
+    setInternalFileNames(nextNames);
+    if (nextNames[0]) {
+      onFileAccepted?.(nextNames[0]);
+    }
+    onFilesAccepted?.(nextNames);
   };
 
   return (
     <div className="flex w-full flex-col gap-2">
       <label
         htmlFor={id}
-        className="text-[14px] font-normal leading-5 text-neutral-600"
+        className="flex items-center gap-0.5 text-[14px] font-normal leading-5 text-neutral-600"
       >
-        {label}
+        <span>{label}</span>
+        {required ? (
+          <span aria-hidden="true" className="text-error">
+            *
+          </span>
+        ) : null}
       </label>
 
       <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-2">
@@ -65,17 +100,18 @@ export function FileUploadField({
           ref={inputRef}
           id={id}
           type="file"
+          multiple={multiple}
           accept={accept}
           onChange={handleFileChange}
           className="sr-only"
-          aria-invalid={Boolean(error) || undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-invalid={Boolean(displayError) || undefined}
+          aria-describedby={displayError ? `${id}-error` : undefined}
         />
 
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-[4px] text-[14px] font-medium leading-5 text-neutral-900 hover:underline"
+          className="inline-flex h-6 min-w-0 cursor-pointer items-center gap-1.5 rounded-[4px] text-[14px] font-medium leading-5 text-neutral-900 hover:underline"
         >
           {/* Official Figma Upload Icon (a1f60b304c14ae32.svg) */}
           <Image
@@ -87,8 +123,8 @@ export function FileUploadField({
             unoptimized
             className="h-4 w-4 shrink-0"
           />
-          {fileName ? (
-            <span className="truncate text-brand-800">{fileName}</span>
+          {activeFileNames.length > 0 ? (
+            <span className="truncate text-brand-800">{activeFileNames.join(", ")}</span>
           ) : (
             <span>
               <span className="text-brand-800">Upload</span> document(s)
@@ -101,9 +137,9 @@ export function FileUploadField({
         </span>
       </div>
 
-      {error ? (
+      {displayError ? (
         <p id={`${id}-error`} role="alert" className="text-[12px] leading-[18px] text-error-strong">
-          {error}
+          {displayError}
         </p>
       ) : null}
     </div>

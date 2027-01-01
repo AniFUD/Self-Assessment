@@ -6,6 +6,7 @@ import * as React from "react";
 import { AccordionSection } from "@/components/ui/accordion-section";
 import { Button } from "@/components/ui/button";
 import { DropdownField } from "@/components/ui/dropdown-field";
+import { FileUploadField } from "@/components/ui/file-upload-field";
 import { InputField } from "@/components/ui/input-field";
 import { ModalDialog } from "@/components/ui/modal-dialog";
 import { formatKobo, nairaToKobo } from "@/lib/money";
@@ -40,6 +41,10 @@ export interface IncomeStatementStepProps {
   entries: IncomeEntryItem[];
   onToggleChip: (chip: IncomeCategoryChip) => void;
   onUpdateEntryAmount: (entryId: string, amount: string) => void;
+  onUpdateEntryMetadata: (
+    entryId: string,
+    patch: Pick<IncomeEntryItem, "employerName" | "supportingDocuments">,
+  ) => void;
   onRemoveEntry: (entryId: string) => void;
   addIncomeModalOpen: boolean;
   onCloseModal: () => void;
@@ -63,6 +68,7 @@ export function IncomeStatementStep({
   entries,
   onToggleChip,
   onUpdateEntryAmount,
+  onUpdateEntryMetadata,
   onRemoveEntry,
   addIncomeModalOpen,
   onCloseModal,
@@ -74,6 +80,9 @@ export function IncomeStatementStep({
   onProceed,
 }: IncomeStatementStepProps) {
   const [modalError, setModalError] = React.useState<{ name?: string; amount?: string }>({});
+  const [employmentErrors, setEmploymentErrors] = React.useState<
+    Record<string, { employerName?: string; documents?: string }>
+  >({});
   const [customGroup, setCustomGroup] = React.useState<"earned" | "unearned" | "capital-gains">(
     "earned",
   );
@@ -139,16 +148,18 @@ export function IncomeStatementStep({
           amountKobo: kobo,
           badge: "Exempt · NTA §163(1)(n)",
         });
-      } else if (
-        entry.categoryId === "employment" &&
-        kobo > 0 &&
-        kobo <= NTAA_2026_CONSTANTS.minimumWageAnnualCapKobo
-      ) {
+      } else if (entry.categoryId === "employment") {
+        const employer = entry.employerName?.trim();
+        const docs = entry.supportingDocuments ?? [];
         items.push({
           id: `exempt-${entry.id}`,
-          label: "Qualifying Minimum-Wage Employment",
+          label: employer ? `Employment (${employer})` : "Employment",
           amountKobo: kobo,
-          badge: "Exempt ≤ ₦840k · NTA §163(1)(t)",
+          badge: "PAYE at Source · No further PIT",
+          note:
+            docs.length > 0
+              ? `Supporting document(s): ${docs.join(", ")}`
+              : "Deducted at source by employer — excluded from further PIT.",
         });
       }
     }
@@ -177,6 +188,31 @@ export function IncomeStatementStep({
         btn?.focus();
       }
     }
+  };
+
+  const handleProceedClick = () => {
+    if (activeTab === "income") {
+      const empEntries = entries.filter((e) => e.categoryId === "employment");
+      const nextErrors: Record<string, { employerName?: string; documents?: string }> = {};
+      for (const emp of empEntries) {
+        const empErr: { employerName?: string; documents?: string } = {};
+        if (!emp.employerName?.trim()) {
+          empErr.employerName = "Enter employer name.";
+        }
+        if (!emp.supportingDocuments || emp.supportingDocuments.length === 0) {
+          empErr.documents = "Upload supporting PAYE / employment document(s) (PDF).";
+        }
+        if (empErr.employerName || empErr.documents) {
+          nextErrors[emp.id] = empErr;
+        }
+      }
+      if (Object.keys(nextErrors).length > 0) {
+        setEmploymentErrors(nextErrors);
+        return;
+      }
+      setEmploymentErrors({});
+    }
+    onProceed();
   };
 
   const handleAddIncomeSubmit = (event: React.FormEvent) => {
@@ -350,9 +386,9 @@ export function IncomeStatementStep({
                       </div>
                     ) : (
                       <p className="text-[12px] leading-[18px] text-neutral-600">
-                        No non-taxable incomes declared yet. Pensions, Gratuities, Exempt
-                        Compensation for Loss of Employment (up to ₦50m), Government Bond Income,
-                        and Qualifying Minimum-Wage Employment declared on the{" "}
+                        No non-taxable or source-taxed incomes declared yet. Employment (PAYE
+                        deducted at source), Pensions, Gratuities, Exempt Compensation for Loss of
+                        Employment (up to ₦50m), and Government Bond Income declared on the{" "}
                         <strong>INCOME</strong> tab will automatically populate here.
                       </p>
                     )}
@@ -394,42 +430,150 @@ export function IncomeStatementStep({
                     <hr className="border-t border-border-subtle" />
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                       <AnimatePresence initial={false}>
-                        {groupEntries.map((entry) => (
-                          <motion.div
-                            key={entry.id}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={TRANSITION_STANDARD}
-                          >
-                            <InputField
-                              id={`income-entry-${entry.id}`}
-                              label={entry.label}
-                              currencyUnit="₦"
-                              inputMode="decimal"
-                              value={entry.amount}
-                              onChange={(e) => onUpdateEntryAmount(entry.id, e.target.value)}
-                              placeholder="0.00"
-                              labelAction={
-                                <button
-                                  type="button"
-                                  aria-label={`Remove ${entry.label}`}
-                                  onClick={() => onRemoveEntry(entry.id)}
-                                  className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[4px] transition-colors hover:bg-surface-subtle"
-                                >
-                                  <Image
-                                    src="/assets/figma/a977884a990ced50.svg"
-                                    alt=""
-                                    aria-hidden="true"
-                                    width={14}
-                                    height={14}
-                                    unoptimized
-                                    className="h-[14px] w-[14px]"
+                        {groupEntries.map((entry) => {
+                          if (entry.categoryId === "employment") {
+                            const empErr = employmentErrors[entry.id];
+                            return (
+                              <motion.div
+                                key={entry.id}
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={TRANSITION_STANDARD}
+                                className="flex flex-col gap-4 rounded-[4px] border border-border-subtle bg-surface-canvas p-4 md:col-span-2"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-[13px] font-medium text-neutral-900">
+                                      Employment Income Details
+                                    </span>
+                                    <span className="inline-flex rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-medium text-brand-900">
+                                      PAYE Deducted at Source — Not Subject to Further Tax
+                                    </span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    aria-label={`Remove ${entry.label}`}
+                                    onClick={() => {
+                                      setEmploymentErrors((prev) => {
+                                        const next = { ...prev };
+                                        delete next[entry.id];
+                                        return next;
+                                      });
+                                      onRemoveEntry(entry.id);
+                                    }}
+                                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[4px] transition-colors hover:bg-surface-muted"
+                                  >
+                                    <Image
+                                      src="/assets/figma/a977884a990ced50.svg"
+                                      alt=""
+                                      aria-hidden="true"
+                                      width={14}
+                                      height={14}
+                                      unoptimized
+                                      className="h-[14px] w-[14px]"
+                                    />
+                                  </button>
+                                </div>
+
+                                <p className="text-[12px] leading-[18px] text-neutral-600">
+                                  Employment income is already taxed at source by your employer via
+                                  PAYE and is excluded from further PIT. Provide your employer name
+                                  and upload supporting PAYE / payslip document(s).
+                                </p>
+
+                                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                  <InputField
+                                    id={`income-entry-${entry.id}`}
+                                    label={entry.label}
+                                    currencyUnit="₦"
+                                    inputMode="decimal"
+                                    value={entry.amount}
+                                    onChange={(e) => onUpdateEntryAmount(entry.id, e.target.value)}
+                                    placeholder="0.00"
                                   />
-                                </button>
-                              }
-                            />
-                          </motion.div>
-                        ))}
+                                  <InputField
+                                    id={`employment-employer-name-${entry.id}`}
+                                    label="Employer Name"
+                                    required
+                                    value={entry.employerName ?? ""}
+                                    onChange={(e) => {
+                                      setEmploymentErrors((prev) => ({
+                                        ...prev,
+                                        [entry.id]: {
+                                          ...prev[entry.id],
+                                          employerName: undefined,
+                                        },
+                                      }));
+                                      onUpdateEntryMetadata(entry.id, {
+                                        employerName: e.target.value,
+                                      });
+                                    }}
+                                    placeholder="Enter employer name"
+                                    error={empErr?.employerName}
+                                  />
+                                </div>
+
+                                <FileUploadField
+                                  id={`employment-supporting-docs-${entry.id}`}
+                                  label="Upload Supporting PAYE / Employment Document(s)"
+                                  required
+                                  multiple
+                                  fileNames={entry.supportingDocuments ?? []}
+                                  onFilesAccepted={(fileNames) => {
+                                    setEmploymentErrors((prev) => ({
+                                      ...prev,
+                                      [entry.id]: {
+                                        ...prev[entry.id],
+                                        documents: undefined,
+                                      },
+                                    }));
+                                    onUpdateEntryMetadata(entry.id, {
+                                      supportingDocuments: fileNames,
+                                    });
+                                  }}
+                                  externalError={empErr?.documents}
+                                />
+                              </motion.div>
+                            );
+                          }
+
+                          return (
+                            <motion.div
+                              key={entry.id}
+                              initial={{ opacity: 0, y: 8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={TRANSITION_STANDARD}
+                            >
+                              <InputField
+                                id={`income-entry-${entry.id}`}
+                                label={entry.label}
+                                currencyUnit="₦"
+                                inputMode="decimal"
+                                value={entry.amount}
+                                onChange={(e) => onUpdateEntryAmount(entry.id, e.target.value)}
+                                placeholder="0.00"
+                                labelAction={
+                                  <button
+                                    type="button"
+                                    aria-label={`Remove ${entry.label}`}
+                                    onClick={() => onRemoveEntry(entry.id)}
+                                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[4px] transition-colors hover:bg-surface-subtle"
+                                  >
+                                    <Image
+                                      src="/assets/figma/a977884a990ced50.svg"
+                                      alt=""
+                                      aria-hidden="true"
+                                      width={14}
+                                      height={14}
+                                      unoptimized
+                                      className="h-[14px] w-[14px]"
+                                    />
+                                  </button>
+                                }
+                              />
+                            </motion.div>
+                          );
+                        })}
                       </AnimatePresence>
                     </div>
                   </>
@@ -445,7 +589,7 @@ export function IncomeStatementStep({
             data-form-actions="true"
             className="flex shrink-0 items-center justify-end border-t border-border-subtle bg-surface px-4 py-3"
           >
-            <Button variant="primary" size="sm" onClick={onProceed}>
+            <Button variant="primary" size="sm" onClick={handleProceedClick}>
               {ctaLabel}
             </Button>
           </div>

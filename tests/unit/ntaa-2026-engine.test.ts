@@ -385,5 +385,18 @@ describe("NTAA 2025 / NTA 2025 Revised v2.0 Worked Scenarios (A–H)", () => {
     expect(computeMonthsLate(2026, "2027-04-30")).toBe(1);
     expect(computeMonthsLate(2026, "2027-05-01")).toBe(2);
     expect(computeMonthsLate(2026, "2027-06-15")).toBe(3);
+
+    // Employer PAYE deducted at source: included in Statutory Income, excluded from further PIT
+    const payeSource = computeNtaa2026Tax(
+      baseInput({
+        employmentIncomeKobo: nairaToKobo(12_000_000),
+        employmentTaxedAtSource: true,
+        otherEarnedIncomeExclCloKobo: nairaToKobo(1_000_000),
+      }),
+    );
+    expect(payeSource.statutoryIncomeKobo).toBe(nairaToKobo(13_000_000));
+    expect(payeSource.employmentTaxedAtSourceExcludedKobo).toBe(nairaToKobo(12_000_000));
+    expect(payeSource.totalIncomeKobo).toBe(nairaToKobo(1_000_000));
+    expect(payeSource.computedTaxLiabilityKobo).toBe(nairaToKobo(30_000)); // Only the ₦1M non-employment income is taxed
   });
 });

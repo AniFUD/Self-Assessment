@@ -6,8 +6,8 @@
   "threshold": 0.1,
   "includeAA": false,
   "eligiblePixels": 1382400,
-  "mismatchedPixels": 81888,
-  "diffPercent": 5.924,
+  "mismatchedPixels": 81736,
+  "diffPercent": 5.913,
   "modeATargetPercent": 1,
   "geometry": {
     "fontFamily": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", \"IBM Plex Sans\", -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
@@ -19,5 +19,5 @@
     "dialogHeight": 388
   },
   "verdict": "needs_repair",
-  "capturedAt": "2027-01-01T23:27:06.431Z"
+  "capturedAt": "2027-01-02T12:37:57.290Z"
 }

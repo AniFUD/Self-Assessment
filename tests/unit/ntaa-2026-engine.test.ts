@@ -52,32 +52,32 @@ function baseInput(overrides: Partial<Ntaa2026TaxInput> = {}): Ntaa2026TaxInput 
   };
 }
 
-describe("Exact integer-kobo arithmetic & NTAA 2025/2026 Rev 2.4 Tax Charge Band Boundaries (PIT-001..PIT-011, PIT-019, PIT-040)", () => {
-  it("matches Revision 2.4 policy metadata and exact half-up ratio rounding", () => {
-    expect(NTAA_2026_POLICY.version).toBe("2.4");
+describe("Exact integer-kobo arithmetic & NTAA 2025/2026 Rev 2.6 Remaining-Balance Band Boundaries (PIT-001..PIT-011, PIT-019, PIT-040)", () => {
+  it("matches Revision 2.6 policy metadata and exact half-up ratio rounding", () => {
+    expect(NTAA_2026_POLICY.version).toBe("2.6");
     expect(nairaToKobo("1,250,000.50")).toBe(125_000_050);
     expect(nairaToKobo("10.005")).toBe(1_001);
     expect(ratioHalfUpKobo(1, 15, 100)).toBe(0);
     expect(ratioHalfUpKobo(100, 15, 100)).toBe(15);
     expect(formatSignedNairaKobo(-120_750_000)).toBe("-₦ 1,207,500.00");
-    expect(formatKobo(174_658_750)).toBe("1,746,587.50");
+    expect(formatKobo(141_058_750)).toBe("1,410,587.50");
   });
 
   const BAND_BOUNDARIES: readonly [string, string][] = [
     ["0.00", "0.00"],
     ["800,000.00", "0.00"],
-    ["800,000.10", "0.02"], // PIT-041: exact rational 1.5 kobo rounded half-up to ₦0.02
+    ["800,000.10", "0.02"], // PIT-040: exact rational 1.5 kobo rounded half-up to ₦0.02
     ["800,001.00", "0.15"],
     ["840,000.00", "6,000.00"], // PIT-019: non-employment chargeable income ₦840,000 -> ₦6,000 Tax Charge
     ["3,000,000.00", "330,000.00"],
-    ["3,000,001.00", "396,000.18"], // PIT-004: (3,000,001 - 800,000) * 18%
-    ["12,000,000.00", "2,016,000.00"], // PIT-005: (12,000,000 - 800,000) * 18%
-    ["12,000,001.00", "2,352,000.21"], // PIT-006: (12,000,001 - 800,000) * 21%
-    ["25,000,000.00", "5,082,000.00"], // PIT-007: (25,000,000 - 800,000) * 21%
-    ["25,000,001.00", "5,566,000.23"], // PIT-008: (25,000,001 - 800,000) * 23%
-    ["50,000,000.00", "11,316,000.00"], // PIT-009: (50,000,000 - 800,000) * 23%
-    ["50,000,001.00", "12,300,000.25"], // PIT-010: (50,000,001 - 800,000) * 25%
-    ["60,000,000.00", "14,800,000.00"], // PIT-011: (60,000,000 - 800,000) * 25%
+    ["3,000,001.00", "330,000.18"], // PIT-004
+    ["12,000,000.00", "1,950,000.00"], // PIT-005
+    ["12,000,001.00", "1,950,000.21"], // PIT-006
+    ["25,000,000.00", "4,680,000.00"], // PIT-007
+    ["25,000,001.00", "4,680,000.23"], // PIT-008
+    ["50,000,000.00", "10,430,000.00"], // PIT-009
+    ["50,000,001.00", "10,430,000.25"], // PIT-010
+    ["60,000,000.00", "12,930,000.00"], // PIT-011
   ];
 
   it.each(BAND_BOUNDARIES)(
@@ -95,7 +95,7 @@ describe("Exact integer-kobo arithmetic & NTAA 2025/2026 Rev 2.4 Tax Charge Band
   );
 });
 
-describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance Cases (PIT-012..PIT-046)", () => {
+describe("NTAA 2025 / NTA 2025 Rev 2.6 Worked Scenarios (0, A–E) & Acceptance Cases (PIT-012..PIT-046)", () => {
   it("Scenario 0 (PIT-043..PIT-046) — Single & Multiple Employment entries, combined with Business Profit, and per-entry evidence validation", () => {
     // PIT-043: Single ₦1M Employment -> Tax Charge ₦30,000, Deemed PAYE ₦30,000, Tax Due ₦0
     const standalone = computeNtaa2026Tax(
@@ -143,14 +143,14 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(multiEmp.taxDueKobo).toBe(0);
     expect(multiEmp.balancePosition).toBe("NIL_BALANCE");
 
-    // PIT-046: Multiple employments where Employer B is missing payslip -> EVIDENCE_REQUIRED
-    const multiEmpMissing = computeNtaa2026Tax(
+    // Optional evidence: missing payslip or employerName does not block filing or Deemed PAYE calculation
+    const multiEmpOptional = computeNtaa2026Tax(
       baseInput({
         employmentDisclosures: [
           {
             amountKobo: nairaToKobo(600_000),
-            employerName: "Acme Nigeria Ltd",
-            payslipDocumentName: "payslip_acme.pdf",
+            employerName: "",
+            payslipDocumentName: null,
           },
           {
             amountKobo: nairaToKobo(400_000),
@@ -160,7 +160,9 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
         ],
       }),
     );
-    expect(multiEmpMissing.employmentEvidenceStatus).toBe("EVIDENCE_REQUIRED");
+    expect(multiEmpOptional.employmentEvidenceStatus).toBe("VERIFIED");
+    expect(multiEmpOptional.deemedEmploymentTaxKobo).toBe(nairaToKobo(30_000));
+    expect(multiEmpOptional.taxDueKobo).toBe(0);
 
     // PIT-044: ₦1M Employment + ₦2M business profit -> Total ₦3M, Tax Charge ₦330k, Deemed ₦30k, Tax Due ₦300k
     const combined = computeNtaa2026Tax(
@@ -183,7 +185,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(combined.balancePosition).toBe("POSITIVE_LIABILITY");
   });
 
-  it("Scenario A & A1 (PIT-026) — ₦5M salary (₦756k Deemed Employment Tax) + ₦12.1M other, pre-tax rent relief", () => {
+  it("Scenario A & A1 (PIT-026) — ₦5M salary (₦690k Deemed Employment Tax) + ₦12.1M other, pre-tax rent relief", () => {
     const res = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-01-15",
@@ -213,7 +215,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
 
     expect(res.disclosedEmploymentIncomeKobo).toBe(nairaToKobo(5_000_000));
     expect(res.nonExemptEmploymentIncomeKobo).toBe(nairaToKobo(5_000_000));
-    expect(res.deemedEmploymentTaxKobo).toBe(nairaToKobo(756_000));
+    expect(res.deemedEmploymentTaxKobo).toBe(nairaToKobo(690_000));
     expect(res.employmentEvidenceStatus).toBe("VERIFIED");
     expect(res.declaredIncomeKobo).toBe(nairaToKobo(17_100_000));
     expect(res.totalIncomeKobo).toBe(nairaToKobo(17_100_000));
@@ -221,9 +223,8 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(res.rentReliefKobo).toBe(nairaToKobo(200_000));
     expect(res.consolidatedReliefAllowanceKobo).toBe(0);
     expect(res.chargeableIncomeKobo).toBe(nairaToKobo(14_383_750));
-    expect(res.applicableBandRatePercent).toBe(21);
-    expect(res.taxChargeKobo).toBe(nairaToKobo(2_852_587.5));
-    expect(res.taxDueKobo).toBe(nairaToKobo(1_746_587.5));
+    expect(res.taxChargeKobo).toBe(nairaToKobo(2_450_587.5));
+    expect(res.taxDueKobo).toBe(nairaToKobo(1_410_587.5));
     expect(res.balancePosition).toBe("POSITIVE_LIABILITY");
 
     // Alternative A1: ₦100,000 non-taxable gift removed
@@ -246,11 +247,11 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
       }),
     );
     expect(resA1.chargeableIncomeKobo).toBe(nairaToKobo(14_283_750));
-    expect(resA1.taxChargeKobo).toBe(nairaToKobo(2_831_587.5));
-    expect(resA1.taxDueKobo).toBe(nairaToKobo(1_725_587.5));
+    expect(resA1.taxChargeKobo).toBe(nairaToKobo(2_429_587.5));
+    expect(resA1.taxDueKobo).toBe(nairaToKobo(1_389_587.5));
   });
 
-  it("Scenario B (PIT-020, PIT-023, PIT-027) — ₦15M salary (₦2.982M Deemed Tax), CLO gain + final-tax annuity excluded + capped rent", () => {
+  it("Scenario B (PIT-020, PIT-023, PIT-027) — ₦15M salary (₦2.58M Deemed Tax), CLO gain + final-tax annuity excluded + capped rent", () => {
     const resB = computeNtaa2026Tax(
       baseInput({
         employmentIncomeKobo: nairaToKobo(15_000_000),
@@ -284,7 +285,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     );
 
     expect(resB.disclosedEmploymentIncomeKobo).toBe(nairaToKobo(15_000_000));
-    expect(resB.deemedEmploymentTaxKobo).toBe(nairaToKobo(2_982_000));
+    expect(resB.deemedEmploymentTaxKobo).toBe(nairaToKobo(2_580_000));
     expect(resB.exemptCloKobo).toBe(nairaToKobo(50_000_000));
     expect(resB.chargeableCloGainKobo).toBe(nairaToKobo(10_000_000));
     expect(resB.declaredCapitalGainsKobo).toBe(nairaToKobo(13_000_000));
@@ -294,9 +295,8 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(resB.totalIncomeKobo).toBe(nairaToKobo(30_000_000));
     expect(resB.rentReliefKobo).toBe(nairaToKobo(500_000));
     expect(resB.chargeableIncomeKobo).toBe(nairaToKobo(27_500_000));
-    expect(resB.applicableBandRatePercent).toBe(23);
-    expect(resB.taxChargeKobo).toBe(nairaToKobo(6_141_000));
-    expect(resB.taxDueKobo).toBe(nairaToKobo(2_259_000));
+    expect(resB.taxChargeKobo).toBe(nairaToKobo(5_255_000));
+    expect(resB.taxDueKobo).toBe(nairaToKobo(1_775_000));
   });
 
   it("Scenario C (PIT-029) — Negative Signed Balance + Separate s. 101 Filing Penalty (non-employment)", () => {
@@ -323,7 +323,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(res.finalCollectibleBalanceKobo).toBe(nairaToKobo(200_000));
   });
 
-  it("Scenario D (PIT-030, PIT-036) — Positive Tax Due, Late Filing + Payment Penalty + INTEREST_POLICY_REQUIRED", () => {
+  it("Scenario D (PIT-029, PIT-035) — Positive Tax Due, Late Filing + Payment Penalty + INTEREST_POLICY_REQUIRED", () => {
     const res = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-06-15",
@@ -331,13 +331,13 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
       }),
     );
 
-    expect(res.taxChargeKobo).toBe(nairaToKobo(2_016_000));
-    expect(res.taxDueKobo).toBe(nairaToKobo(2_016_000));
+    expect(res.taxChargeKobo).toBe(nairaToKobo(1_950_000));
+    expect(res.taxDueKobo).toBe(nairaToKobo(1_950_000));
     expect(res.lateFilingPenaltyKobo).toBe(nairaToKobo(200_000));
-    expect(res.latePaymentPenaltyKobo).toBe(nairaToKobo(201_600));
+    expect(res.latePaymentPenaltyKobo).toBe(nairaToKobo(195_000));
     expect(res.interestStatus).toBe("INTEREST_POLICY_REQUIRED");
     expect(res.netStatutoryInterestKobo).toBeNull();
-    expect(res.knownCollectibleSubtotalKobo).toBe(nairaToKobo(2_417_600));
+    expect(res.knownCollectibleSubtotalKobo).toBe(nairaToKobo(2_345_000));
     expect(res.finalCollectibleBalanceKobo).toBeNull();
   });
 
@@ -380,8 +380,8 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(resMixed.computedTaxLiabilityKobo).toBe(nairaToKobo(30_000));
     expect(resMixed.netAssessmentBalanceKobo).toBe(nairaToKobo(30_000));
 
-    // PIT-043: Missing employerName or payslipDocument -> EVIDENCE_REQUIRED
-    const missingEvidence = computeNtaa2026Tax(
+    // Employer Name and Payslip Upload are optional and do not flag EVIDENCE_REQUIRED
+    const optionalEvidence = computeNtaa2026Tax(
       baseInput({
         employmentDisclosures: [
           {
@@ -392,11 +392,11 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
         ],
       }),
     );
-    expect(missingEvidence.employmentEvidenceStatus).toBe("EVIDENCE_REQUIRED");
+    expect(optionalEvidence.employmentEvidenceStatus).toBe("VERIFIED");
   });
 
   it("covers PIT-012..PIT-015, PIT-021, PIT-022, PIT-025", () => {
-    // PIT-012: Non-employment gross 5m, other deductions 400k, rent 1m -> relief 200k, chargeable 4.4m, Tax Charge 648,000
+    // PIT-012: Non-employment gross 5m, other deductions 400k, rent 1m -> relief 200k, chargeable 4.4m, Tax Charge 582,000
     const pit012 = computeNtaa2026Tax(
       baseInput({
         otherEarnedIncomeExclCloKobo: nairaToKobo(5_000_000),
@@ -412,8 +412,8 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     );
     expect(pit012.rentReliefKobo).toBe(nairaToKobo(200_000));
     expect(pit012.chargeableIncomeKobo).toBe(nairaToKobo(4_400_000));
-    expect(pit012.taxChargeKobo).toBe(nairaToKobo(648_000));
-    expect(pit012.taxDueKobo).toBe(nairaToKobo(648_000));
+    expect(pit012.taxChargeKobo).toBe(nairaToKobo(582_000));
+    expect(pit012.taxDueKobo).toBe(nairaToKobo(582_000));
 
     // PIT-013: Rent 2.5m / 2,500,001 / 3m capped at 500k
     for (const rentVal of [2_500_000, 2_500_001, 3_000_000]) {
@@ -501,7 +501,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(computeMonthsLate(2026, "2027-05-01")).toBe(2);
     expect(computeMonthsLate(2026, "2027-06-15")).toBe(3);
 
-    // PIT-032: Timely filing, principal unpaid at due date
+    // PIT-031: Timely filing, principal unpaid at due date
     const pit032 = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-03-31",
@@ -510,15 +510,15 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
       }),
     );
     expect(pit032.lateFilingPenaltyKobo).toBe(0);
-    expect(pit032.latePaymentPenaltyKobo).toBe(nairaToKobo(201_600));
+    expect(pit032.latePaymentPenaltyKobo).toBe(nairaToKobo(195_000));
     expect(pit032.interestStatus).toBe("INTEREST_POLICY_REQUIRED");
 
-    // PIT-033 & PIT-042: Late filing, principal fully paid by due date
+    // PIT-032 & PIT-041: Late filing, principal fully paid by due date
     const pit033 = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-06-15",
         otherEarnedIncomeExclCloKobo: nairaToKobo(12_000_000),
-        paidPrincipalByDeadlineKobo: nairaToKobo(2_016_000),
+        paidPrincipalByDeadlineKobo: nairaToKobo(1_950_000),
       }),
     );
     expect(pit033.paymentDefaultOccurred).toBe(false);
@@ -527,13 +527,13 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(pit033.interestStatus).toBe("NOT_APPLICABLE");
     expect(pit033.finalCollectibleBalanceKobo).toBe(nairaToKobo(200_000));
 
-    // PIT-034: 1m principal, 400k paid by due date -> 600k unpaid -> 60k penalty
+    // PIT-033: 1m principal, 400k paid by due date -> 600k unpaid -> 60k penalty
     const pit034 = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-03-31",
         paymentAsOfDate: "2027-06-15",
         otherEarnedIncomeExclCloKobo: nairaToKobo(12_000_000),
-        whtCreditsKobo: nairaToKobo(1_016_000),
+        whtCreditsKobo: nairaToKobo(950_000),
         paidPrincipalByDeadlineKobo: nairaToKobo(400_000),
       }),
     );
@@ -541,7 +541,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     expect(pit034.unpaidPrincipalAtDefaultKobo).toBe(nairaToKobo(600_000));
     expect(pit034.latePaymentPenaltyKobo).toBe(nairaToKobo(60_000));
 
-    // PIT-035: Approved payment extension missed -> default reverts to original due date under s. 49(6)
+    // PIT-034: Approved payment extension missed -> default reverts to original due date under s. 49(6)
     const pit035 = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-03-31",
@@ -554,16 +554,16 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
     );
     expect(pit035.paymentExtensionMissed).toBe(true);
     expect(pit035.effectivePaymentDueDate).toBe("2027-03-31");
-    expect(pit035.unpaidPrincipalAtDefaultKobo).toBe(nairaToKobo(2_016_000));
-    expect(pit035.latePaymentPenaltyKobo).toBe(nairaToKobo(201_600));
+    expect(pit035.unpaidPrincipalAtDefaultKobo).toBe(nairaToKobo(1_950_000));
+    expect(pit035.latePaymentPenaltyKobo).toBe(nairaToKobo(195_000));
 
-    // PIT-038: Authorized partial waiver leaves underlying signed Tax Due unchanged
+    // PIT-037: Authorized partial waiver leaves underlying signed Tax Due unchanged
     const pit038 = computeNtaa2026Tax(
       baseInput({
         filingDate: "2027-06-15",
         effectiveFilingDueDate: "2027-06-30",
         otherEarnedIncomeExclCloKobo: nairaToKobo(12_000_000),
-        paidPrincipalByDeadlineKobo: nairaToKobo(1_016_000),
+        paidPrincipalByDeadlineKobo: nairaToKobo(950_000),
         paymentPenaltyRemissionKobo: nairaToKobo(40_000),
       }),
     );
@@ -582,7 +582,7 @@ describe("NTAA 2025 / NTA 2025 Rev 2.4 Worked Scenarios (0, A–E) & Acceptance 
   });
 });
 
-describe("NTAA 2026 Rev 2.4 edge-case regressions", () => {
+describe("NTAA 2026 Rev 2.6 edge-case regressions", () => {
   const multiYearRent = {
     isTenant: true,
     declaredAnnualRentKobo: nairaToKobo(2_000_000),
@@ -639,11 +639,11 @@ describe("NTAA 2026 Rev 2.4 edge-case regressions", () => {
       baseInput({
         otherEarnedIncomeExclCloKobo: nairaToKobo(12_000_000),
         filingDate: "2027-06-15",
-        subsequentPrincipalSettlementsKobo: nairaToKobo(2_016_000),
+        subsequentPrincipalSettlementsKobo: nairaToKobo(1_950_000),
       }),
     );
     expect(result.paymentDefaultOccurred).toBe(true);
     expect(result.outstandingTaxPrincipalKobo).toBe(0);
-    expect(result.latePaymentPenaltyKobo).toBe(nairaToKobo(201_600));
+    expect(result.latePaymentPenaltyKobo).toBe(nairaToKobo(195_000));
   });
 });

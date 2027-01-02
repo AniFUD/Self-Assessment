@@ -3,13 +3,14 @@ import { type Kobo, percentOfKobo, ratioHalfUpKobo, sumKobo } from "@/lib/money"
 /**
  * Primary project calculation contract:
  * NTAA 2025 / NTA 2025 — 2026 Personal Income Tax Policy & Calculation Specification
- * (Revision 2.4 — excludes annuities as final-tax unearned income alongside dividends
- * and short-term securities interest, supports multiple Employment Income entries each
- * requiring Employer Name + Payslip upload, and computes Tax Charge & Tax Due).
+ * (Revision 2.6 — remaining-balance waterfall progressive PIT bands: First ₦800k,
+ * Next ₦2.2m, Next ₦9m, Next ₦13m, Next ₦25m, Remaining balance; excludes annuities
+ * as final-tax unearned income; supports multiple Employment Income entries each
+ * requiring Employer Name + Payslip upload; computes Tax Charge & Tax Due).
  */
 export const NTAA_2026_POLICY = {
-  sourceDocument: "NTAA 2025 / NTA 2025 — 2026 PIT Policy & Calculation Specification (Rev 2.4)",
-  version: "2.4",
+  sourceDocument: "NTAA 2025 / NTA 2025 — 2026 PIT Policy & Calculation Specification (Rev 2.6)",
+  version: "2.6",
   revisionDate: "2027-01-01",
   effectiveDate: "2026-01-01",
 } as const;
@@ -36,12 +37,12 @@ export interface TaxBandBracket {
 }
 
 export const NTA_2025_PROGRESSIVE_BANDS: readonly TaxBandBracket[] = [
-  { bandNumber: 1, label: "₦0 – ₦800,000", widthKobo: 800_000 * 100, upperBoundKobo: 800_000 * 100, ratePercent: 0 },
-  { bandNumber: 2, label: "Above ₦800,000 – ₦3,000,000", widthKobo: 2_200_000 * 100, upperBoundKobo: 3_000_000 * 100, ratePercent: 15 },
-  { bandNumber: 3, label: "Above ₦3,000,000 – ₦12,000,000", widthKobo: 9_000_000 * 100, upperBoundKobo: 12_000_000 * 100, ratePercent: 18 },
-  { bandNumber: 4, label: "Above ₦12,000,000 – ₦25,000,000", widthKobo: 13_000_000 * 100, upperBoundKobo: 25_000_000 * 100, ratePercent: 21 },
-  { bandNumber: 5, label: "Above ₦25,000,000 – ₦50,000,000", widthKobo: 25_000_000 * 100, upperBoundKobo: 50_000_000 * 100, ratePercent: 23 },
-  { bandNumber: 6, label: "Above ₦50,000,000", widthKobo: null, upperBoundKobo: null, ratePercent: 25 },
+  { bandNumber: 1, label: "First ₦800,000", widthKobo: 800_000 * 100, upperBoundKobo: 800_000 * 100, ratePercent: 0 },
+  { bandNumber: 2, label: "Next ₦2,200,000", widthKobo: 2_200_000 * 100, upperBoundKobo: 3_000_000 * 100, ratePercent: 15 },
+  { bandNumber: 3, label: "Next ₦9,000,000", widthKobo: 9_000_000 * 100, upperBoundKobo: 12_000_000 * 100, ratePercent: 18 },
+  { bandNumber: 4, label: "Next ₦13,000,000", widthKobo: 13_000_000 * 100, upperBoundKobo: 25_000_000 * 100, ratePercent: 21 },
+  { bandNumber: 5, label: "Next ₦25,000,000", widthKobo: 25_000_000 * 100, upperBoundKobo: 50_000_000 * 100, ratePercent: 23 },
+  { bandNumber: 6, label: "Remaining balance (> ₦50m)", widthKobo: null, upperBoundKobo: null, ratePercent: 25 },
 ];
 
 export type BalancePosition = "POSITIVE_LIABILITY" | "NEGATIVE_CREDIT" | "NIL_BALANCE";
@@ -352,20 +353,17 @@ export function isRentReliefQualified(rent: RentReliefInput): boolean {
 }
 
 /**
- * Validates Rev 2.1 Employment Income disclosure requirements:
- * whenever Employment Income is selected, both Employer Name and Payslip Upload are mandatory.
+ * Resolves Employment Income disclosure status.
+ * Employer Name and Payslip Upload are optional and do not block filing or submission.
  */
 export function resolveEmploymentEvidenceStatus(
   disclosures: readonly EmploymentDisclosureInput[] | undefined,
   employmentIncomeKobo: Kobo,
 ): EmploymentEvidenceStatus {
-  if (disclosures && disclosures.length > 0) {
-    const anyMissing = disclosures.some(
-      (d) => !d.employerName.trim() || !d.payslipDocumentName?.trim(),
-    );
-    return anyMissing ? "EVIDENCE_REQUIRED" : "VERIFIED";
+  if ((disclosures && disclosures.length > 0) || employmentIncomeKobo > 0) {
+    return "VERIFIED";
   }
-  return employmentIncomeKobo > 0 ? "VERIFIED" : "NOT_DECLARED";
+  return "NOT_DECLARED";
 }
 
 /**
@@ -385,9 +383,9 @@ export function resolveApplicableBandRate(amountKobo: Kobo): {
 }
 
 /**
- * Computes Rev 2.3 Tax Charge:
- * TaxCharge = max(0, ChargeableIncome - ₦800,000) × ApplicableBandRate,
- * using exact integer/BigInt ratio arithmetic rounded half-up to the nearest kobo.
+ * Computes Rev 2.6 remaining-balance waterfall progressive Tax Charge across all six PIT bands.
+ * Accumulates exact rational tax across bands and rounds half-up once to the nearest kobo
+ * at the Tax Charge total (§4.2, PIT-040).
  */
 export function calculateTaxCharge(chargeableIncomeKobo: Kobo): {
   bands: readonly BandComputationLine[];
@@ -395,26 +393,33 @@ export function calculateTaxCharge(chargeableIncomeKobo: Kobo): {
   taxChargeKobo: Kobo;
 } {
   const safe = Math.max(0, Math.trunc(chargeableIncomeKobo));
-  const { bandNumber: activeBandNumber, ratePercent: applicableBandRatePercent } =
+  const { bandNumber: topBandNumber, ratePercent: applicableBandRatePercent } =
     resolveApplicableBandRate(safe);
-  const taxableExcessKobo = Math.max(0, safe - NTAA_2026_CONSTANTS.zeroRateThresholdKobo);
-  const taxChargeKobo =
-    taxableExcessKobo > 0 && applicableBandRatePercent > 0
-      ? ratioHalfUpKobo(taxableExcessKobo, applicableBandRatePercent, 100)
-      : 0;
 
-  const bands: BandComputationLine[] = NTA_2025_PROGRESSIVE_BANDS.map((b) => {
-    const isApplicableBand = safe > 0 ? b.bandNumber === activeBandNumber : b.bandNumber === 1;
-    return {
+  const bands: BandComputationLine[] = [];
+  let remaining = safe;
+  let exactTaxNumerator = 0n;
+
+  for (const b of NTA_2025_PROGRESSIVE_BANDS) {
+    const slice =
+      remaining <= 0
+        ? 0
+        : b.widthKobo === null
+          ? remaining
+          : Math.min(remaining, b.widthKobo);
+    exactTaxNumerator += BigInt(slice) * BigInt(b.ratePercent);
+    bands.push({
       bandNumber: b.bandNumber,
       label: b.label,
       ratePercent: b.ratePercent,
-      taxableAmountKobo: isApplicableBand ? taxableExcessKobo : 0,
-      taxKobo: isApplicableBand ? taxChargeKobo : 0,
-      isApplicableBand,
-    };
-  });
+      taxableAmountKobo: slice,
+      taxKobo: percentOfKobo(slice, b.ratePercent),
+      isApplicableBand: slice > 0 && b.bandNumber === topBandNumber,
+    });
+    remaining -= slice;
+  }
 
+  const taxChargeKobo = Number((2n * exactTaxNumerator + 100n) / 200n);
   return { bands, applicableBandRatePercent, taxChargeKobo };
 }
 

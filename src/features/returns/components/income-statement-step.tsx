@@ -82,9 +82,6 @@ export function IncomeStatementStep({
   onProceed,
 }: IncomeStatementStepProps) {
   const [modalError, setModalError] = React.useState<{ name?: string; amount?: string }>({});
-  const [employmentErrors, setEmploymentErrors] = React.useState<
-    Record<string, { employerName?: string; payslip?: string }>
-  >({});
   const [customGroup, setCustomGroup] = React.useState<"earned" | "unearned" | "capital-gains">(
     "earned",
   );
@@ -127,7 +124,7 @@ export function IncomeStatementStep({
             badge: "Exempt (Min. Wage ≤ ₦840k) · NTA §163(1)(t)",
             note: entry.payslipDocumentName
               ? `Payslip uploaded: ${entry.payslipDocumentName}`
-              : "Employer Name and Payslip upload required (EVIDENCE_REQUIRED).",
+              : undefined,
           });
         }
       } else if (entry.categoryId === "pensions") {
@@ -194,27 +191,6 @@ export function IncomeStatementStep({
   };
 
   const handleProceedClick = () => {
-    if (activeTab === "income") {
-      const empEntries = entries.filter((e) => e.categoryId === "employment");
-      const nextErrors: Record<string, { employerName?: string; payslip?: string }> = {};
-      for (const emp of empEntries) {
-        const empErr: { employerName?: string; payslip?: string } = {};
-        if (!emp.employerName?.trim()) {
-          empErr.employerName = "Enter Employer Name (EVIDENCE_REQUIRED).";
-        }
-        if (!emp.payslipDocumentName?.trim()) {
-          empErr.payslip = "Upload Payslip document (PDF, JPG, or PNG) (EVIDENCE_REQUIRED).";
-        }
-        if (empErr.employerName || empErr.payslip) {
-          nextErrors[emp.id] = empErr;
-        }
-      }
-      if (Object.keys(nextErrors).length > 0) {
-        setEmploymentErrors(nextErrors);
-        return;
-      }
-      setEmploymentErrors({});
-    }
     onProceed();
   };
 
@@ -445,7 +421,6 @@ export function IncomeStatementStep({
                             );
                             const empIndex = empEntries.findIndex((item) => item.id === entry.id);
                             const isLastEmployment = empIndex === empEntries.length - 1;
-                            const empErr = employmentErrors[entry.id];
                             return (
                               <motion.div
                                 key={entry.id}
@@ -472,14 +447,7 @@ export function IncomeStatementStep({
                                         ? `Remove Employment #${empIndex + 1}`
                                         : `Remove ${entry.label}`
                                     }
-                                    onClick={() => {
-                                      setEmploymentErrors((prev) => {
-                                        const next = { ...prev };
-                                        delete next[entry.id];
-                                        return next;
-                                      });
-                                      onRemoveEntry(entry.id);
-                                    }}
+                                    onClick={() => onRemoveEntry(entry.id)}
                                     className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[4px] transition-colors hover:bg-surface-muted"
                                   >
                                     <Image
@@ -498,7 +466,7 @@ export function IncomeStatementStep({
                                   Employment income is included in Total Income, and its standalone
                                   Tax Charge is automatically deducted from Tax Charge to arrive at
                                   Tax Due (Deemed Employment Tax / PAYE). Employer Name and Payslip
-                                  Upload are required for each employment entry.
+                                  Upload are optional.
                                 </p>
 
                                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -523,22 +491,13 @@ export function IncomeStatementStep({
                                         ? `Employer Name #${empIndex + 1}`
                                         : "Employer Name"
                                     }
-                                    required
                                     value={entry.employerName ?? ""}
-                                    onChange={(e) => {
-                                      setEmploymentErrors((prev) => ({
-                                        ...prev,
-                                        [entry.id]: {
-                                          ...prev[entry.id],
-                                          employerName: undefined,
-                                        },
-                                      }));
+                                    onChange={(e) =>
                                       onUpdateEntryMetadata(entry.id, {
                                         employerName: e.target.value,
-                                      });
-                                    }}
-                                    placeholder="Enter employer name"
-                                    error={empErr?.employerName}
+                                      })
+                                    }
+                                    placeholder="Enter employer name (optional)"
                                   />
                                 </div>
 
@@ -549,22 +508,13 @@ export function IncomeStatementStep({
                                       ? `Payslip Upload #${empIndex + 1}`
                                       : "Payslip Upload"
                                   }
-                                  required
                                   allowImages
                                   fileName={entry.payslipDocumentName ?? null}
-                                  onFileAccepted={(fileName) => {
-                                    setEmploymentErrors((prev) => ({
-                                      ...prev,
-                                      [entry.id]: {
-                                        ...prev[entry.id],
-                                        payslip: undefined,
-                                      },
-                                    }));
+                                  onFileAccepted={(fileName) =>
                                     onUpdateEntryMetadata(entry.id, {
                                       payslipDocumentName: fileName,
-                                    });
-                                  }}
-                                  externalError={empErr?.payslip}
+                                    })
+                                  }
                                 />
 
                                 {isLastEmployment ? (

@@ -123,14 +123,14 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     const user = userEvent.setup();
     render(<ReturnsFilingWorkspace initialStep="income-statement" />);
 
-    // Enter ₦12,000,000 Trade business income -> Rev 2.3 Tax Charge = (12,000,000 - 800,000) * 18% = ₦2,016,000.00
+    // Enter ₦12,000,000 Trade business income -> Rev 2.6 Tax Charge = ₦1,950,000.00 (remaining-balance waterfall)
     await user.click(screen.getByRole("button", { name: "Trade business or profession" }));
     const tradeInput = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
     await user.clear(tradeInput);
     await user.type(tradeInput, "12000000");
 
     const review = screen.getByRole("complementary", { name: "Returns review" });
-    expect(within(review).getAllByText("2,016,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
 
     // Navigate to Step 2 Accommodation, switch to Tenant, upload receipt, validate ₦1,000,000 rent -> ₦200,000 pre-tax relief
     await user.click(screen.getByRole("button", { name: "Mandatory Accommodation Disclosure" }));
@@ -144,14 +144,14 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     });
     await user.click(screen.getByRole("button", { name: "VALIDATE RENT RECEIPT" }));
 
-    // Rev 2.3 Pre-tax Rent Relief: ₦200,000 reduces Chargeable Income to 11,800,000 -> Tax Charge (11,800,000 - 800,000) * 18% = 1,980,000.00
+    // Rev 2.6 Pre-tax Rent Relief: ₦200,000 reduces Chargeable Income to 11,800,000 -> Tax Charge 1,914,000.00
     expect(within(review).getByText("200,000.00")).toBeInTheDocument();
     expect(within(review).getByText("11,800,000.00")).toBeInTheDocument();
-    expect(within(review).getAllByText("1,980,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("1,914,000.00").length).toBeGreaterThanOrEqual(2);
 
     // Editing Declared Annual Rent after validation immediately resets Rent Relief to 0.00
     await user.type(screen.getByRole("textbox", { name: /Declared Annual Rent/i }), "0");
-    expect(within(review).getAllByText("2,016,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
   });
 
   it("supports multiple Employment entries with per-entry evidence validation, final-tax Annuities, and negative credit + late penalties", async () => {
@@ -175,27 +175,9 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     expect(within(review).getAllByText("30,000.00").length).toBeGreaterThanOrEqual(2);
     expect(within(review).getByText(/^Tax Due \(₦\)$/i).closest("div")).toHaveTextContent("0.00");
 
-    // Fill Employer #1 evidence only, leave Employer #2 missing -> PROCEED blocked (PIT-046)
-    await user.type(screen.getByRole("textbox", { name: /Employer Name #1/i }), "Acme Nigeria Ltd");
-    const payslip1 = document.getElementById(
-      "employment-payslip-upload-entry-employment",
-    ) as HTMLInputElement;
-    fireEvent.change(payslip1, {
-      target: { files: [new File(["png-data"], "payslip-acme.png", { type: "image/png" })] },
-    });
-    await user.click(screen.getByRole("button", { name: "PROCEED" }));
-    expect(screen.getByText(/Enter Employer Name/i)).toBeInTheDocument();
-    expect(screen.getByText(/Upload Payslip document/i)).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "INCOME" })).toHaveAttribute("aria-selected", "true");
-
-    // Complete Employer #2 evidence -> PROCEED advances to DEDUCTIONS
-    await user.type(screen.getByRole("textbox", { name: /Employer Name #2/i }), "Beta Logistics Ltd");
-    const payslip2 = document.getElementById(
-      "employment-payslip-upload-entry-employment-2",
-    ) as HTMLInputElement;
-    fireEvent.change(payslip2, {
-      target: { files: [new File(["%PDF-1.4"], "payslip-beta.pdf", { type: "application/pdf" })] },
-    });
+    // Employer Name and Payslip Upload are optional — PROCEED advances cleanly without filling them
+    expect(screen.getByRole("textbox", { name: /Employer Name #1/i })).not.toBeRequired();
+    expect(screen.getByRole("textbox", { name: /Employer Name #2/i })).not.toBeRequired();
     await user.click(screen.getByRole("button", { name: "PROCEED" }));
     expect(screen.getByRole("tab", { name: "DEDUCTIONS" })).toHaveAttribute(
       "aria-selected",

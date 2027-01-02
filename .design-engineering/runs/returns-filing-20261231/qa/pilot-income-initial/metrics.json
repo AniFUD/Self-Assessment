@@ -6,7 +6,7 @@
   "threshold": 0.1,
   "includeAA": false,
   "eligiblePixels": 1382400,
-  "mismatchedPixels": 34683,
+  "mismatchedPixels": 34685,
   "diffPercent": 2.509,
   "modeATargetPercent": 1,
   "geometry": {
@@ -19,5 +19,5 @@
     "dialogHeight": null
   },
   "verdict": "needs_repair",
-  "capturedAt": "2027-01-01T23:27:05.888Z"
+  "capturedAt": "2027-01-02T12:37:56.827Z"
 }

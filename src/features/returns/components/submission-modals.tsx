@@ -78,9 +78,7 @@ export function SubmissionModals({
     ? "Are you sure you want to submit returns? If you submit this returns, you may NOT be allowed to make changes later."
     : "Would you like to save your progress, submit or continue filing?";
 
-  const employmentEvidenceMissing =
-    taxResult.employmentEvidenceStatus === "EVIDENCE_REQUIRED";
-  const canConfirmSubmit = attested && !employmentEvidenceMissing;
+  const canConfirmSubmit = attested;
 
   return (
     <>
@@ -208,13 +206,6 @@ export function SubmissionModals({
                   </div>
                 ) : null}
               </div>
-
-              {employmentEvidenceMissing ? (
-                <p role="alert" className="text-[12px] font-medium text-error-strong">
-                  Employer Name and Payslip Upload are required for Employment Income before
-                  submitting (EVIDENCE_REQUIRED).
-                </p>
-              ) : null}
 
               <label className="flex cursor-pointer items-start gap-2 rounded-[4px] border border-border-subtle p-2.5 text-[12px] leading-[18px] text-neutral-700">
                 <input

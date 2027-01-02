@@ -35,12 +35,11 @@ export function TaxBreakdownPanel({ result, isNtaa2026Year }: TaxBreakdownPanelP
     { label: "Chargeable Income", valueKobo: result.chargeableIncomeKobo, highlight: "strong" },
   ];
 
-  // Card 2: Tax Charge, Deemed Employment Tax (PAYE) Deduction & Non-PAYE Credits (§4.4 #2)
+  // Card 2: Tax Charge (Progressive Waterfall), Deemed Employment Tax (PAYE) & Non-PAYE Credits (§4.4 #2)
   const card2: readonly SummaryRow[] = [
     {
       label: "Tax Charge",
       valueKobo: result.taxChargeKobo,
-      badge: result.chargeableIncomeKobo > 0 ? `${result.applicableBandRatePercent}% Band` : undefined,
     },
     {
       label: "Less: Deemed Employment Tax (PAYE)",
@@ -132,12 +131,7 @@ export function TaxBreakdownPanel({ result, isNtaa2026Year }: TaxBreakdownPanelP
     excludedCard.push({
       label: "Employment Income",
       valueKobo: result.disclosedEmploymentIncomeKobo,
-      badge:
-        result.employmentEvidenceStatus === "EVIDENCE_REQUIRED"
-          ? "Evidence Required"
-          : result.minimumWageExemptionEligible
-            ? "Min. Wage Exempt"
-            : "Deemed PAYE",
+      badge: result.minimumWageExemptionEligible ? "Min. Wage Exempt" : "Deemed PAYE",
     });
   }
   excludedCard.push({
@@ -259,29 +253,27 @@ export function TaxBreakdownPanel({ result, isNtaa2026Year }: TaxBreakdownPanelP
           ) : null}
         </div>
 
-        {/* Tax Charge Band Schedule */}
+        {/* Remaining-Balance Progressive PIT Band Breakdown */}
         {isNtaa2026Year ? (
           <details className="rounded-[4px] border border-border-subtle bg-surface">
             <summary className="cursor-pointer select-none px-4 py-2.5 text-[12px] font-medium text-neutral-700 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-800">
-              Tax Charge Band Schedule (NTA §58)
+              Progressive Tax Charge Breakdown (NTA §58)
             </summary>
             <dl className="border-t border-border-subtle text-[12px]">
               {result.bands.map((band, idx) => (
                 <div
                   key={band.bandNumber}
                   className={`flex items-center justify-between gap-2 px-4 py-2 ${
-                    band.isApplicableBand ? "bg-brand-50" : ""
+                    band.taxableAmountKobo > 0 ? "bg-brand-50/50" : ""
                   } ${idx < result.bands.length - 1 ? "border-b border-border-subtle" : ""}`}
                 >
                   <dt className="flex flex-col gap-0.5 text-neutral-600">
-                    <span className={band.isApplicableBand ? "font-medium text-brand-900" : ""}>
+                    <span className={band.taxableAmountKobo > 0 ? "font-medium text-brand-900" : ""}>
                       {band.label} ({band.ratePercent}%)
                     </span>
-                    {band.isApplicableBand ? (
-                      <span className="text-[11px] tabular-nums">
-                        Excess above ₦800k: ₦ {formatKobo(band.taxableAmountKobo)}
-                      </span>
-                    ) : null}
+                    <span className="text-[11px] tabular-nums">
+                      Taxed: ₦ {formatKobo(band.taxableAmountKobo)}
+                    </span>
                   </dt>
                   <dd className="font-medium text-neutral-900 tabular-nums whitespace-nowrap">
                     ₦ {formatKobo(band.taxKobo)}

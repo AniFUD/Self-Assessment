@@ -70,6 +70,7 @@ export function ReturnsFilingWorkspace({
   const filingDate = initialFilingDate ?? initial.taxpayer.filingDate;
   const [overlayState, setOverlayState] = React.useState<SubmissionOverlayState>(initialOverlay);
   const [statusMessage, setStatusMessage] = React.useState<string | null>(null);
+  const employmentSeqRef = React.useRef(1);
 
   const isNtaa2026Year = year === "2026";
 
@@ -108,7 +109,10 @@ export function ReturnsFilingWorkspace({
           tabId: chip.tabId,
           groupId: chip.groupId,
           label: chip.fieldLabel,
-          amount: "0.00",
+          amount: "",
+          ...(chip.id === "employment"
+            ? { employerName: "", payslipDocumentName: null }
+            : {}),
         },
       ];
     });
@@ -120,8 +124,35 @@ export function ReturnsFilingWorkspace({
     );
   };
 
+  const handleUpdateEntryMetadata = (
+    entryId: string,
+    patch: Pick<IncomeEntryItem, "employerName" | "payslipDocumentName">,
+  ) => {
+    setEntries((prev) =>
+      prev.map((item) => (item.id === entryId ? { ...item, ...patch } : item)),
+    );
+  };
+
   const handleRemoveEntry = (entryId: string) => {
     setEntries((prev) => prev.filter((item) => item.id !== entryId));
+  };
+
+  const handleAddEmploymentEntry = () => {
+    employmentSeqRef.current += 1;
+    const seq = employmentSeqRef.current;
+    setEntries((prev) => [
+      ...prev,
+      {
+        id: `entry-employment-${seq}`,
+        categoryId: "employment",
+        tabId: "income",
+        groupId: "earned",
+        label: "Employment",
+        amount: "",
+        employerName: "",
+        payslipDocumentName: null,
+      },
+    ]);
   };
 
   const handleSubmitCustomIncome = (
@@ -172,8 +203,8 @@ export function ReturnsFilingWorkspace({
         <ReturnsHeader
           year={year}
           onYearChange={setYear}
-          summaryLabel={isNtaa2026Year ? "Final Tax Payable" : "Statutory Total"}
-          summaryKobo={isNtaa2026Year ? taxResult.finalTaxPayableKobo : 0}
+          summaryLabel={isNtaa2026Year ? "Tax Due" : "Statutory Total"}
+          summaryKobo={isNtaa2026Year ? taxResult.taxDueKobo : 0}
           isCredit={isNtaa2026Year && taxResult.balancePosition === "NEGATIVE_CREDIT"}
         />
 
@@ -219,6 +250,8 @@ export function ReturnsFilingWorkspace({
                     entries={entries}
                     onToggleChip={handleToggleChip}
                     onUpdateEntryAmount={handleUpdateEntryAmount}
+                    onUpdateEntryMetadata={handleUpdateEntryMetadata}
+                    onAddEmploymentEntry={handleAddEmploymentEntry}
                     onRemoveEntry={handleRemoveEntry}
                     addIncomeModalOpen={addIncomeModalOpen}
                     onCloseModal={() => setAddIncomeModalOpen(false)}

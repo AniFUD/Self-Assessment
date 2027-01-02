@@ -92,7 +92,8 @@ export function AssetsStep({ onProceed }: AssetsStepProps) {
             id="asset-cost"
             label="Cost of Acquisition"
             currencyUnit="₦"
-            inputMode="decimal"
+            numericFormat="decimal"
+            inputMode="numeric"
             value={cost}
             onChange={(e) => setCost(e.target.value)}
           />

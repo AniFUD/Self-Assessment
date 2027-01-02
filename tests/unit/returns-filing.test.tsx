@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { InputField } from "@/components/ui/input-field";
+import { formatNumericInputDisplay, stripNumberFormatting } from "@/lib/money";
 import {
   formatNaira,
   getPilotFixture,
@@ -54,11 +56,11 @@ describe("ReturnsFilingWorkspace (Pilot)", () => {
     await user.click(chip);
     expect(chip).toHaveAttribute("aria-pressed", "true");
 
-    // Editable currency field appears with remove button and PROCEED button
+    // Editable currency field appears empty with HTML placeholder="0", remove button, and PROCEED button
     const input = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
-    expect(input).toHaveValue("0.00");
-    await user.clear(input);
-    await user.type(input, "750,000.00");
+    expect(input).toHaveValue("");
+    expect(input).toHaveAttribute("placeholder", "0");
+    await user.type(input, "750000.00");
     expect(input).toHaveValue("750,000.00");
 
     // Remove via trash button
@@ -155,5 +157,78 @@ describe("ReturnsFilingWorkspace (Pilot)", () => {
     // Cancel closes modal
     await user.click(within(dialog).getByRole("button", { name: "CANCEL" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});
+
+describe("Strict numeric InputField formatting & sanitization", () => {
+  it("strips non-numeric characters and formats thousand-separator commas in real time", () => {
+    expect(stripNumberFormatting("abc 10,000!@#.50.99", true)).toBe("10000.5099");
+    expect(stripNumberFormatting("12.34abc", false)).toBe("1234");
+    expect(formatNumericInputDisplay("10000", true)).toBe("10,000");
+    expect(formatNumericInputDisplay("1000000.5", true)).toBe("1,000,000.5");
+    expect(formatNumericInputDisplay("10000.", true)).toBe("10,000.");
+    expect(formatNumericInputDisplay("001234", true)).toBe("1,234");
+    expect(formatNumericInputDisplay("0", false)).toBe("0");
+  });
+
+  it("sets inputMode='numeric', blocks letters/symbols on typing or pasting, displays commas, and emits raw unformatted numbers", async () => {
+    const user = userEvent.setup();
+    const emitted: string[] = [];
+
+    function Harness() {
+      const [raw, setRaw] = React.useState("");
+      return (
+        <InputField
+          id="test-amount"
+          label="Test Amount"
+          currencyUnit="₦"
+          value={raw}
+          onChange={(e) => {
+            emitted.push(e.target.value);
+            setRaw(e.target.value);
+          }}
+        />
+      );
+    }
+
+    const React = await import("react");
+    render(<Harness />);
+    const input = screen.getByRole("textbox", { name: /Test Amount/i });
+
+    expect(input).toHaveAttribute("inputmode", "numeric");
+    expect(input).toHaveAttribute("placeholder", "0");
+
+    // Typing letters, spaces, symbols, and digits: letters/symbols are blocked, digits formatted with commas
+    await user.type(input, "ab10 000!@#");
+    expect(input).toHaveValue("10,000");
+    expect(emitted[emitted.length - 1]).toBe("10000");
+
+    // Blurring and re-focusing highlights the entire existing figure so typing immediately replaces it
+    input.blur();
+    await user.click(input);
+    await user.keyboard("50000");
+    expect(input).toHaveValue("50,000");
+    expect(emitted[emitted.length - 1]).toBe("50000");
+
+    // Pasting mixed text strips letters, spaces, symbols, and extra decimal points
+    fireEvent.change(input, { target: { value: "₦ 1,250,000.75.99xyz" } });
+    expect(input).toHaveValue("1,250,000.7599");
+    expect(emitted[emitted.length - 1]).toBe("1250000.7599");
+
+    // Verify integer mode rejects decimal points too
+    const onIntChange = vi.fn();
+    render(
+      <InputField
+        id="test-months"
+        label="Months"
+        numericFormat="integer"
+        value=""
+        onChange={(e) => onIntChange(e.target.value)}
+      />,
+    );
+    const monthsInput = screen.getByRole("textbox", { name: "Months" });
+    expect(monthsInput).toHaveAttribute("inputmode", "numeric");
+    fireEvent.change(monthsInput, { target: { value: "12.5abc" } });
+    expect(onIntChange).toHaveBeenCalledWith("125");
   });
 });

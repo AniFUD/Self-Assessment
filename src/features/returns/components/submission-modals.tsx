@@ -78,7 +78,9 @@ export function SubmissionModals({
     ? "Are you sure you want to submit returns? If you submit this returns, you may NOT be allowed to make changes later."
     : "Would you like to save your progress, submit or continue filing?";
 
-  const canConfirmSubmit = attested;
+  const employmentEvidenceMissing =
+    taxResult.employmentEvidenceStatus === "EVIDENCE_REQUIRED";
+  const canConfirmSubmit = attested && !employmentEvidenceMissing;
 
   return (
     <>
@@ -155,21 +157,64 @@ export function SubmissionModals({
           {isConfirm ? (
             <div className="mt-1 flex w-full flex-col gap-3 text-left">
               <div className="rounded-[4px] border border-border-subtle bg-surface-canvas p-3 text-[12px] leading-[18px] text-neutral-700">
-                <div className="flex justify-between">
-                  <span>Final Tax Payable</span>
-                  <span className="font-medium text-neutral-950 tabular-nums">
-                    {formatSignedNairaKobo(taxResult.finalTaxPayableKobo)}
+                <div className="mb-1 flex justify-between">
+                  <span>Tax Charge</span>
+                  <span className="font-medium text-neutral-900 tabular-nums">
+                    {formatSignedNairaKobo(taxResult.taxChargeKobo)}
                   </span>
                 </div>
-                {taxResult.totalStatutoryPenaltiesKobo > 0 ? (
-                  <div className="mt-1 flex justify-between text-error-strong">
-                    <span>Section 101 Penalties ({taxResult.monthsLate}m late)</span>
+                {taxResult.deemedEmploymentTaxKobo > 0 ? (
+                  <div className="mb-1 flex justify-between text-brand-800">
+                    <span>Less: Deemed Employment Tax (PAYE)</span>
                     <span className="font-medium tabular-nums">
-                      {formatSignedNairaKobo(taxResult.totalStatutoryPenaltiesKobo)}
+                      {formatSignedNairaKobo(-taxResult.deemedEmploymentTaxKobo)}
                     </span>
                   </div>
                 ) : null}
+                <div className="flex justify-between">
+                  <span>Tax Due</span>
+                  <span className="font-medium text-neutral-950 tabular-nums">
+                    {formatSignedNairaKobo(taxResult.taxDueKobo)}
+                  </span>
+                </div>
+                {taxResult.potentialCreditKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-brand-800">
+                    <span>Potential Credit (Subject to Audit/Set-Off)</span>
+                    <span className="font-medium tabular-nums">
+                      {formatSignedNairaKobo(taxResult.potentialCreditKobo)}
+                    </span>
+                  </div>
+                ) : null}
+                {taxResult.lateFilingPenaltyKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Filing Penalty (§101, {taxResult.monthsLate}m late)</span>
+                    <span className="font-medium tabular-nums">
+                      {formatSignedNairaKobo(taxResult.lateFilingPenaltyKobo)}
+                    </span>
+                  </div>
+                ) : null}
+                {taxResult.latePaymentPenaltyKobo > 0 ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Payment Penalty (10%, §65)</span>
+                    <span className="font-medium tabular-nums">
+                      {formatSignedNairaKobo(taxResult.latePaymentPenaltyKobo)}
+                    </span>
+                  </div>
+                ) : null}
+                {taxResult.interestStatus === "INTEREST_POLICY_REQUIRED" ? (
+                  <div className="mt-1 flex justify-between text-error-strong">
+                    <span>Statutory Interest (§65)</span>
+                    <span className="font-medium">Policy Required</span>
+                  </div>
+                ) : null}
               </div>
+
+              {employmentEvidenceMissing ? (
+                <p role="alert" className="text-[12px] font-medium text-error-strong">
+                  Employer Name and Payslip Upload are required for Employment Income before
+                  submitting (EVIDENCE_REQUIRED).
+                </p>
+              ) : null}
 
               <label className="flex cursor-pointer items-start gap-2 rounded-[4px] border border-border-subtle p-2.5 text-[12px] leading-[18px] text-neutral-700">
                 <input

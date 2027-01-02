@@ -54,13 +54,13 @@ export function ReliefsStep({
         data-form-scroll="true"
         className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-4"
       >
-        {/* Read-only Rent Relief cross-reference enforcing single post-tax application */}
+        {/* Read-only Rent Relief cross-reference enforcing single pre-tax cap */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-border-subtle bg-surface-brand-tint px-3 py-2.5 text-[13px] text-neutral-900">
           <span>
-            <strong>2026 Post-Tax Rent Relief:</strong>{" "}
+            <strong>2026 Rent Relief (Pre-Tax Deduction):</strong>{" "}
             {rentReliefQualified
-              ? `₦ ${formatKobo(rentReliefKobo)} validated in Mandatory Accommodation Disclosure (applied once post-tax).`
-              : "Not yet claimed — upload and validate a rent receipt under Mandatory Accommodation Disclosure (Tenant)."}
+              ? `₦ ${formatKobo(rentReliefKobo)} validated in Mandatory Accommodation Disclosure (deducted from assessable income before PIT bands).`
+              : "Not yet claimed — upload and validate rent evidence under Mandatory Accommodation Disclosure (Tenant)."}
           </span>
           <button
             type="button"
@@ -102,7 +102,8 @@ export function ReliefsStep({
               id="relief-premium"
               label="Premium Payment"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.lifeAssurancePremium}
               onChange={(e) => update({ lifeAssurancePremium: e.target.value })}
             />
@@ -126,7 +127,8 @@ export function ReliefsStep({
               id="relief-nhis-amount"
               label="Annual Contribution"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.nhisContribution}
               onChange={(e) => update({ nhisContribution: e.target.value })}
             />
@@ -145,7 +147,8 @@ export function ReliefsStep({
               id="relief-nps-statutory"
               label="NPS Statutory Contribution"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.npsStatutory}
               onChange={(e) => update({ npsStatutory: e.target.value })}
             />
@@ -153,7 +156,8 @@ export function ReliefsStep({
               id="relief-nps-voluntary"
               label="NPS Voluntary Contribution"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.npsVoluntary}
               onChange={(e) => update({ npsVoluntary: e.target.value })}
             />
@@ -172,7 +176,8 @@ export function ReliefsStep({
               id="relief-nhf-amount"
               label="Annual Contribution"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.nhfContribution}
               onChange={(e) => update({ nhfContribution: e.target.value })}
             />
@@ -191,7 +196,8 @@ export function ReliefsStep({
               id="relief-owner-interest"
               label="Interest Paid"
               currencyUnit="₦"
-              inputMode="decimal"
+              numericFormat="decimal"
+              inputMode="numeric"
               value={value.ownerOccupiedInterest}
               onChange={(e) => update({ ownerOccupiedInterest: e.target.value })}
             />
@@ -209,7 +215,8 @@ export function ReliefsStep({
             id="relief-other-statutory-amount"
             label="Other Statutory Deductions"
             currencyUnit="₦"
-            inputMode="decimal"
+            numericFormat="decimal"
+            inputMode="numeric"
             value={value.otherStatutoryDeductions}
             onChange={(e) => update({ otherStatutoryDeductions: e.target.value })}
           />

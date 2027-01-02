@@ -117,7 +117,8 @@ export function SupportStaffStep({
                   id="staff-reg-income"
                   label="Annual Income"
                   currencyUnit="₦"
-                  inputMode="decimal"
+                  numericFormat="decimal"
+                  inputMode="numeric"
                   value={annualIncome}
                   onChange={(e) => setAnnualIncome(e.target.value)}
                 />
@@ -145,7 +146,8 @@ export function SupportStaffStep({
                 id="staff-unreg-income"
                 label="Annual Income"
                 currencyUnit="₦"
-                inputMode="decimal"
+                numericFormat="decimal"
+                inputMode="numeric"
                 value={annualIncome}
                 onChange={(e) => setAnnualIncome(e.target.value)}
               />

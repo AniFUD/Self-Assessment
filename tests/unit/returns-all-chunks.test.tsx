@@ -29,13 +29,45 @@ describe("Chunk A5-1 — ReturnsListWorkspace (/returns)", () => {
 });
 
 describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => {
-  it("walks through Deductions, Adjustments, Withheld Taxes, and Others tabs into Step 2", async () => {
+  it("populates non-taxable incomes from INCOME into DEDUCTIONS -> OTHER DEDUCTIONS and walks all tabs into Step 2", async () => {
     const user = userEvent.setup();
-    render(<ReturnsFilingWorkspace initialTab="deductions" />);
+    render(<ReturnsFilingWorkspace initialTab="income" />);
 
-    // Deductions chips
-    await user.click(screen.getByRole("button", { name: "Pension" }));
-    expect(screen.getByRole("textbox", { name: /Pension/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Pensions" }));
+    const pensionsInput = screen.getByRole("textbox", { name: /Pensions/i });
+    await user.clear(pensionsInput);
+    await user.type(pensionsInput, "3000000");
+
+    await user.click(screen.getByRole("button", { name: "Gratuity" }));
+    const gratuityInput = screen.getByRole("textbox", { name: /Gratuity/i });
+    await user.clear(gratuityInput);
+    await user.type(gratuityInput, "1500000");
+
+    await user.click(
+      screen.getByRole("button", { name: "Compensation for Loss of Employment" }),
+    );
+    const cloInput = screen.getByRole("textbox", {
+      name: /Compensation for Loss of Employment/i,
+    });
+    await user.clear(cloInput);
+    await user.type(cloInput, "60000000");
+
+    await user.click(screen.getByRole("button", { name: "PROCEED" }));
+    expect(screen.getByRole("tab", { name: "DEDUCTIONS" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByRole("textbox", { name: /Pensions/i })).toHaveValue("3,000,000.00");
+    expect(screen.getByRole("textbox", { name: /Gratuities/i })).toHaveValue("1,500,000.00");
+    expect(
+      screen.getByRole("textbox", { name: /Compensation for Loss of Employment \(Exempt\)/i }),
+    ).toHaveValue("50,000,000.00");
+    expect(
+      screen.getByText(/Excess ₦ 10,000,000\.00 included once in Chargeable Gains/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Other Deductions" }));
+    expect(screen.getByRole("textbox", { name: /Other Deductions/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "PROCEED" }));
 
     // Adjustments
@@ -91,16 +123,16 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     const user = userEvent.setup();
     render(<ReturnsFilingWorkspace initialStep="income-statement" />);
 
-    // Enter ₦12,000,000 Employment income -> Computed tax = ₦1,950,000.00
-    await user.click(screen.getByRole("button", { name: "Employment" }));
-    const empInput = screen.getByRole("textbox", { name: /Employment/i });
-    await user.clear(empInput);
-    await user.type(empInput, "12000000");
+    // Enter ₦12,000,000 Trade business income -> Rev 2.3 Tax Charge = (12,000,000 - 800,000) * 18% = ₦2,016,000.00
+    await user.click(screen.getByRole("button", { name: "Trade business or profession" }));
+    const tradeInput = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
+    await user.clear(tradeInput);
+    await user.type(tradeInput, "12000000");
 
     const review = screen.getByRole("complementary", { name: "Returns review" });
-    expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("2,016,000.00").length).toBeGreaterThanOrEqual(2);
 
-    // Navigate to Step 2 Accommodation, switch to Tenant, upload receipt, validate ₦1,000,000 rent -> ₦200,000 relief
+    // Navigate to Step 2 Accommodation, switch to Tenant, upload receipt, validate ₦1,000,000 rent -> ₦200,000 pre-tax relief
     await user.click(screen.getByRole("button", { name: "Mandatory Accommodation Disclosure" }));
     await user.selectOptions(screen.getByLabelText(/Ownership Type/i), "Tenant");
     await user.type(screen.getByRole("textbox", { name: /Declared Annual Rent/i }), "1000000");
@@ -112,34 +144,71 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     });
     await user.click(screen.getByRole("button", { name: "VALIDATE RENT RECEIPT" }));
 
-    // Final Tax Payable drops from 1,950,000.00 to 1,750,000.00 (₦200,000 post-tax rent relief)
+    // Rev 2.3 Pre-tax Rent Relief: ₦200,000 reduces Chargeable Income to 11,800,000 -> Tax Charge (11,800,000 - 800,000) * 18% = 1,980,000.00
     expect(within(review).getByText("200,000.00")).toBeInTheDocument();
-    expect(within(review).getByText("1,750,000.00")).toBeInTheDocument();
+    expect(within(review).getByText("11,800,000.00")).toBeInTheDocument();
+    expect(within(review).getAllByText("1,980,000.00").length).toBeGreaterThanOrEqual(2);
 
     // Editing Declared Annual Rent after validation immediately resets Rent Relief to 0.00
     await user.type(screen.getByRole("textbox", { name: /Declared Annual Rent/i }), "0");
-    expect(within(review).getAllByText("1,950,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("2,016,000.00").length).toBeGreaterThanOrEqual(2);
   });
 
-  it("shows Minimum Wage Exempt for ₦840,000 employment-only income and preserves negative credit + late penalties", async () => {
+  it("supports multiple Employment entries with per-entry evidence validation, final-tax Annuities, and negative credit + late penalties", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<ReturnsFilingWorkspace initialStep="income-statement" />);
 
+    // Add Employer #1 (₦600,000) and Employer #2 (₦400,000) -> Aggregate ₦1,000,000 (PIT-045)
     await user.click(screen.getByRole("button", { name: "Employment" }));
-    const empInput = screen.getByRole("textbox", { name: /Employment/i });
-    await user.clear(empInput);
-    await user.type(empInput, "840000");
+    const emp1Input = screen.getByRole("textbox", { name: /^Employment/i });
+    await user.clear(emp1Input);
+    await user.type(emp1Input, "600000");
 
+    await user.click(screen.getByRole("button", { name: /\+ Add Another Employment/i }));
+    const emp2Input = screen.getByRole("textbox", { name: /^Employment #2/i });
+    await user.clear(emp2Input);
+    await user.type(emp2Input, "400000");
+
+    // Aggregate ₦1M Employment -> Total Income ₦1M, Tax Charge ₦30,000, Deemed PAYE ₦30,000, Tax Due ₦0.00
     const review = screen.getByRole("complementary", { name: "Returns review" });
-    expect(within(review).getByText("Min. Wage Exempt")).toBeInTheDocument();
+    expect(within(review).getAllByText("1,000,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getAllByText("30,000.00").length).toBeGreaterThanOrEqual(2);
+    expect(within(review).getByText(/^Tax Due \(₦\)$/i).closest("div")).toHaveTextContent("0.00");
+
+    // Fill Employer #1 evidence only, leave Employer #2 missing -> PROCEED blocked (PIT-046)
+    await user.type(screen.getByRole("textbox", { name: /Employer Name #1/i }), "Acme Nigeria Ltd");
+    const payslip1 = document.getElementById(
+      "employment-payslip-upload-entry-employment",
+    ) as HTMLInputElement;
+    fireEvent.change(payslip1, {
+      target: { files: [new File(["png-data"], "payslip-acme.png", { type: "image/png" })] },
+    });
+    await user.click(screen.getByRole("button", { name: "PROCEED" }));
+    expect(screen.getByText(/Enter Employer Name/i)).toBeInTheDocument();
+    expect(screen.getByText(/Upload Payslip document/i)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "INCOME" })).toHaveAttribute("aria-selected", "true");
+
+    // Complete Employer #2 evidence -> PROCEED advances to DEDUCTIONS
+    await user.type(screen.getByRole("textbox", { name: /Employer Name #2/i }), "Beta Logistics Ltd");
+    const payslip2 = document.getElementById(
+      "employment-payslip-upload-entry-employment-2",
+    ) as HTMLInputElement;
+    fireEvent.change(payslip2, {
+      target: { files: [new File(["%PDF-1.4"], "payslip-beta.pdf", { type: "application/pdf" })] },
+    });
+    await user.click(screen.getByRole("button", { name: "PROCEED" }));
+    expect(screen.getByRole("tab", { name: "DEDUCTIONS" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     unmount();
 
-    // Scenario C: 3M salary, 1.5M WHT, filed 2027-06-15 -> negative credit preserved + ₦200,000 late filing penalty
+    // Scenario C: 3M business income, 1.5M WHT, filed 2027-06-15 -> negative credit preserved + ₦200,000 late filing penalty
     render(<ReturnsFilingWorkspace initialFilingDate="2027-06-15" />);
-    await user.click(screen.getByRole("button", { name: "Employment" }));
-    const salInput = screen.getByRole("textbox", { name: /Employment/i });
-    await user.clear(salInput);
-    await user.type(salInput, "3000000");
+    await user.click(screen.getByRole("button", { name: "Trade business or profession" }));
+    const bizInput = screen.getByRole("textbox", { name: /Trade Business or Profession/i });
+    await user.clear(bizInput);
+    await user.type(bizInput, "3000000");
 
     await user.click(screen.getByRole("tab", { name: "WITHHELD TAXES" }));
     await user.click(screen.getByRole("button", { name: "WHT on Rent" }));
@@ -148,7 +217,6 @@ describe("Chunks A5-2, A5-3, A5-4 — Full 5-Step Returns Filing Wizard", () => 
     await user.type(whtInput, "1500000");
 
     const reviewLate = screen.getByRole("complementary", { name: "Returns review" });
-    // Computed tax on 3M = 330,000; 330,000 - 1,500,000 = -1,170,000.00 credit preserved; 3m late filing penalty = 200,000.00
     expect(within(reviewLate).getByText("-1,170,000.00")).toBeInTheDocument();
     expect(within(reviewLate).getAllByText("200,000.00").length).toBeGreaterThanOrEqual(1);
   });

@@ -51,6 +51,8 @@ export interface IncomeEntryItem {
   groupId: IncomeGroupId;
   label: string;
   amount: string;
+  employerName?: string;
+  payslipDocumentName?: string | null;
 }
 
 export interface AccommodationFormState {
@@ -66,6 +68,9 @@ export interface AccommodationFormState {
   rentReceiptFileName: string | null;
   rentReceiptAmount: string;
   rentReceiptValidated: boolean;
+  eligibleMonthsInYear: string;
+  totalMonthsCovered: string;
+  tenantSharePercent: string;
 }
 
 export interface ReliefsFormState {
